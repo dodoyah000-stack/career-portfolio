@@ -120,15 +120,6 @@ td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabula
 .qbtn:hover{border-color:var(--tc,var(--ink))}
 .qbtn b{font-weight:600;font-size:.92rem}
 .qbtn span{font-size:.75rem;color:var(--muted)}
-.heat{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;overflow-x:auto;padding-bottom:2px}
-.heat i{border-radius:3px;background:var(--line)}
-.heat i.l1{background:color-mix(in srgb,var(--accent) 35%,var(--line))}
-.heat i.l2{background:color-mix(in srgb,var(--accent) 65%,var(--line))}
-.heat i.l3{background:var(--accent)}
-.heat i.today{outline:1.5px solid var(--ink);outline-offset:1px}
-.heat i.future{background:transparent}
-.heat-legend{display:flex;align-items:center;gap:4px;font-size:.72rem;color:var(--muted)}
-.heat-legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
 .tl{display:flex;flex-direction:column}
 .tl-day{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .tl-day:first-child{border-top:0;padding-top:0}
@@ -703,14 +694,6 @@ const tyChip=t=>`<span class="chip ty ty-${TYPES[t]?.tok||"memo"}">${esc(t)}</sp
 /* ================= 오늘 ================= */
 function dayCounts(){const m={};D.records.forEach(r=>{if(r.date)m[r.date]=(m[r.date]||0)+1});return m}
 function streak(){const m=dayCounts();let d=new Date(TODAY);if(!m[iso(d)])d=addDays(d,-1);let n=0;while(m[iso(d)]){n++;d=addDays(d,-1)}return n}
-function heatmap(){
-  const m=dayCounts();const WEEKS=18;const dow=(TODAY.getDay()+6)%7;const start=addDays(TODAY,-dow-(WEEKS-1)*7);
-  let cells="";let total=0,days=0;
-  for(let i=0;i<WEEKS*7;i++){const d=addDays(start,i);const k=iso(d);const n=m[k]||0;const fut=d>TODAY;if(!fut&&n){total+=n;days++}
-    cells+=`<i class="${fut?"future":n>=3?"l3":n===2?"l2":n===1?"l1":""}${k===TODAY_ISO?" today":""}" title="${fmtDay(k)} · ${n}건"></i>`}
-  return`<div class="heat" role="img" aria-label="최근 ${WEEKS}주 기록 달력: ${days}일 동안 ${total}건">${cells}</div>
-   <div class="btnrow" style="justify-content:space-between"><span class="small muted">최근 ${WEEKS}주 · ${days}일 기록 · ${total}건</span>
-   <span class="heat-legend">적음 <i style="background:var(--line)"></i><i class="l1" style="background:color-mix(in srgb,var(--accent) 35%,var(--line))"></i><i style="background:color-mix(in srgb,var(--accent) 65%,var(--line))"></i><i style="background:var(--accent)"></i> 많음</span></div>`}
 function today(){
   const d=TODAY;const sem=curSem();const todayN=D.records.filter(r=>r.date===TODAY_ISO).length;const st=streak();
   const semN=t=>D.records.filter(r=>r.type===t&&r.sem===sem).length;
@@ -743,7 +726,6 @@ function today(){
     <section class="home-sec"><div class="panel-head"><h2>더 채우면 좋은 기록</h2></div>
      ${thin.length?`<div class="todo">${thin.map(x=>{const core=TYPES[x.r.type].core;return`<button class="linkbtn" data-edit="${x.i}"><span class="top"><span>${esc(x.r.type)}</span><span class="num">${fillCount(x.r)}/${core.length}</span></span><b>${esc(heading(x.r))}</b><span class="miss">빈 칸: ${esc(core.filter(k=>!(x.r[k]||"").trim()).map(k=>fieldLabel(x.r.type,k)).join(", "))}</span></button>`}).join("")}</div>`:`<p class="small muted">모든 기록이 채워져 있어요.</p>`}
     </section>
-    <section class="home-sec"><h2>기록 달력</h2><div class="panel">${heatmap()}</div></section>
    </div>
   </div></div>`}
 const fieldLabel=(t,k)=>[...TYPES[t].basic,...TYPES[t].did,...TYPES[t].reflect].find(f=>f.k===k)?.l||k;
