@@ -1,0 +1,1395 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+#photo-review select{min-width:86px}#photo-review table{min-width:900px}
+</style><style>.photo-file-input{max-width:220px;font-size:12px}.photo-grid{display:grid;grid-template-columns:minmax(230px,1fr) minmax(300px,1.2fr);gap:24px;margin-top:20px}.photo-preview{background:var(--bg);border:1px dashed var(--line);border-radius:12px;min-height:210px;max-height:450px;overflow:auto;padding:12px;display:grid;place-items:center}.photo-preview img{display:block;max-width:100%;height:auto}.photo-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.photo-table{min-width:810px}.photo-table input{width:100%;min-width:55px}.photo-table td:nth-child(2){min-width:190px}.photo-table input[type=checkbox]{width:20px;height:20px}.photo-source{display:block;max-width:220px;font-size:10px;white-space:normal;color:var(--muted)}.photo-panel label.btn{cursor:pointer}.photo-panel textarea{width:100%;min-height:150px;box-sizing:border-box}.photo-panel button:disabled{opacity:.5;cursor:wait}@media(max-width:760px){.photo-grid{grid-template-columns:1fr}.photo-options{grid-template-columns:1fr 1fr}}.c-비교보류{background:var(--line);color:var(--muted)}</style></head><body>
+<title>진로 설계 포트폴리오</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: 왼쪽 메뉴 6개(휴대전화는 아래쪽 막대) + 본문. 화면마다 '내 기록 → 입력' 순서, 입력창은 버튼을 눌러야 열림 */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#15203B; --muted:#5A6479; --line:#DCE1EA;
+  --accent:#2C47D0; --accent-soft:#E7EBFC;
+  --safe:#1C855A; --fit:#A86F12; --reach:#C2410C; --risk:#A31545;
+  --safe-bg:#E3F4EC; --fit-bg:#FBF0DC; --reach-bg:#FDE9DD; --risk-bg:#FBE3EA;
+  --ty-task:#2C47D0; --ty-read:#0F7B6C; --ty-auto:#6D4FE0; --ty-career:#A65A06; --ty-club:#B5175A; --ty-cert:#4D7C0F; --ty-memo:#64748B;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1320; --surface:#161C2B; --ink:#E6E9F2; --muted:#98A1B6; --line:#2A3246;
+  --accent:#8FA2FF; --accent-soft:#1E284A;
+  --safe:#4CC38A; --fit:#E2B252; --reach:#F38A4E; --risk:#F06C8E;
+  --safe-bg:#12301F; --fit-bg:#33270F; --reach-bg:#3A1F10; --risk-bg:#3A1220;
+  --ty-task:#8FA2FF; --ty-read:#4FD1BC; --ty-auto:#B3A1FF; --ty-career:#E9A54B; --ty-club:#F472B6; --ty-cert:#A3D65C; --ty-memo:#94A3B8;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1320; --surface:#161C2B; --ink:#E6E9F2; --muted:#98A1B6; --line:#2A3246;
+  --accent:#8FA2FF; --accent-soft:#1E284A;
+  --safe:#4CC38A; --fit:#E2B252; --reach:#F38A4E; --risk:#F06C8E;
+  --safe-bg:#12301F; --fit-bg:#33270F; --reach-bg:#3A1F10; --risk-bg:#3A1220;
+  --ty-task:#8FA2FF; --ty-read:#4FD1BC; --ty-auto:#B3A1FF; --ty-career:#E9A54B; --ty-club:#F472B6; --ty-cert:#A3D65C; --ty-memo:#94A3B8;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.15rem;font-weight:700}
+h3{font-size:1rem;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.label{font-size:.75rem;letter-spacing:.06em;color:var(--muted);font-weight:500}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* 인적사항 띠 */
+.idband{display:grid;grid-template-columns:1fr auto;gap:12px 16px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.idband h1{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:700;letter-spacing:-.01em}
+.idmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem;color:var(--muted);margin-top:6px}
+.dream{margin-top:8px;font-size:.95rem}
+.dream b{color:var(--accent);font-weight:600}
+.sample-box{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sample-flag{font-size:.75rem;font-weight:600;color:var(--fit);background:var(--fit-bg);padding:3px 10px;border-radius:99px;white-space:nowrap}
+@media(max-width:560px){.idband{grid-template-columns:1fr}.sample-box{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+
+/* 탭 */
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-top:-8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:none;font:inherit;font-weight:500;color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.grid2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+
+/* 요약 수치 */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat .v{font-family:var(--f-mono);font-size:1.6rem;font-weight:600;line-height:1.2}
+.stat .d{font-size:.8rem;color:var(--muted)}
+.up{color:var(--safe)} .down{color:var(--reach)}
+
+/* 칩 */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.c-안정{color:var(--safe);background:var(--safe-bg)}
+.c-적정{color:var(--fit);background:var(--fit-bg)}
+.c-소신{color:var(--reach);background:var(--reach-bg)}
+.c-도전{color:var(--risk);background:var(--risk-bg)}
+.c-neutral{color:var(--accent);background:var(--accent-soft)}
+.ty{color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,transparent)}
+.ty-task{--tc:var(--ty-task)}.ty-read{--tc:var(--ty-read)}.ty-auto{--tc:var(--ty-auto)}.ty-career{--tc:var(--ty-career)}.ty-club{--tc:var(--ty-club)}.ty-cert{--tc:var(--ty-cert)}.ty-memo{--tc:var(--ty-memo)}
+
+/* 인사이트 */
+.insights{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.insights li{display:grid;grid-template-columns:4px 1fr;gap:12px}
+.insights li::before{content:"";border-radius:2px;background:var(--accent)}
+.insights li.warn::before{background:var(--reach)}
+.insights li.good::before{background:var(--safe)}
+.insights b{font-weight:600}
+
+/* 표 */
+.tablewrap{overflow-x:auto;margin:0 -4px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;color:var(--muted);font-weight:500;letter-spacing:.04em;white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.g1{color:var(--safe);font-weight:600}.g5{color:var(--reach);font-weight:600}
+.del{appearance:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px;line-height:1}
+.del:hover{color:var(--risk)}
+
+/* 차트 */
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+/* 오늘 */
+.today{display:flex;flex-direction:column;gap:14px}
+.today .date{font-size:clamp(1.4rem,4.5vw,1.8rem);font-weight:700;letter-spacing:-.01em}
+.today .sub{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.today .sub b{color:var(--ink);font-family:var(--f-mono);font-weight:600}
+.memo-form{display:flex;gap:8px}
+.memo-form input{flex:1;font-size:1rem;padding:11px 12px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:720px){.quick{grid-template-columns:repeat(6,1fr)}}
+.qbtn{appearance:none;font:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--tc,var(--ink));border-radius:6px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.qbtn:hover{border-color:var(--tc,var(--ink))}
+.qbtn b{font-weight:600;font-size:.92rem}
+.qbtn span{font-size:.75rem;color:var(--muted)}
+.heat{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;overflow-x:auto;padding-bottom:2px}
+.heat i{border-radius:3px;background:var(--line)}
+.heat i.l1{background:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.heat i.l2{background:color-mix(in srgb,var(--accent) 65%,var(--line))}
+.heat i.l3{background:var(--accent)}
+.heat i.today{outline:1.5px solid var(--ink);outline-offset:1px}
+.heat i.future{background:transparent}
+.heat-legend{display:flex;align-items:center;gap:4px;font-size:.72rem;color:var(--muted)}
+.heat-legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.tl{display:flex;flex-direction:column}
+.tl-day{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tl-day:first-child{border-top:0;padding-top:0}
+.tl-date{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);padding-top:3px}
+.tl-items{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tl-item{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.tl-item .txt{flex:1;min-width:160px}
+.tl-item .txt b{font-weight:600}
+.tl-item .txt span{display:block;font-size:.82rem;color:var(--muted)}
+.linkbtn{appearance:none;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:0;cursor:pointer}
+.linkbtn:hover b{text-decoration:underline}
+.mini-select{font-size:.75rem;padding:3px 6px;width:auto;background:var(--surface)}
+
+/* 기록 카드 · 폼 */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.segbtn{appearance:none;font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.segbtn[aria-pressed="true"]{border-color:var(--tc);color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--tc)}
+.segbtn .num{font-size:.75rem;color:var(--muted)}
+.tform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:720px){.tform{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tform .wide{grid-column:1/-1}
+.tform .half{grid-column:span 2}
+.tform fieldset{grid-column:1/-1;border:0;border-top:1px solid var(--line);margin:4px 0 0;padding:12px 0 0;display:grid;grid-template-columns:1fr;gap:10px;min-width:0}
+@media(min-width:720px){.tform fieldset{grid-template-columns:1fr 1fr}}
+.tform legend{font-size:.8rem;font-weight:600;padding-right:8px}
+.editing-flag{font-size:.75rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:99px}
+.tcards{display:flex;flex-direction:column;gap:12px}
+.tcard{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tcard-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.tcard-head .t{font-weight:600;font-size:1rem}
+.tcard-head .sub{font-size:.8rem;color:var(--muted)}
+.tcard dl{margin:0;display:grid;grid-template-columns:1fr;gap:6px 12px}
+@media(min-width:720px){.tcard dl{grid-template-columns:110px 1fr}}
+.tcard dt{font-size:.75rem;color:var(--muted);padding-top:2px}
+.tcard dd{margin:0;font-size:.9rem;min-width:0;white-space:pre-wrap}
+.tcard dd.empty{color:var(--muted);font-style:italic;font-size:.82rem}
+.ai-out{background:var(--accent-soft);border-radius:6px;padding:12px;font-size:.88rem;white-space:pre-wrap}
+.meter{display:flex;gap:3px;align-items:center}
+.meter i{width:14px;height:6px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--safe)}
+.tbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.tbar .field{min-width:110px}
+
+/* 9등급 눈금자 */
+.target{display:flex;flex-direction:column;gap:12px;padding-block:14px;border-top:1px solid var(--line)}
+.target:first-of-type{border-top:0;padding-top:0}
+.target-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.kind{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;font-weight:500}
+.track{display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:720px){.track{grid-template-columns:220px 1fr}}
+.track-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.track-info .meta{font-size:.78rem;color:var(--muted)}
+.ruler{position:relative;height:46px}
+.ruler .bar{position:absolute;left:0;right:0;top:18px;height:8px;background:var(--line);border-radius:4px}
+.ruler .band{position:absolute;top:18px;height:8px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:4px}
+.ruler .me{position:absolute;top:10px;width:3px;height:24px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
+.ruler .me span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:.72rem;font-weight:600;white-space:nowrap}
+.ruler .ticks{position:absolute;left:0;right:0;top:30px;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.68rem;color:var(--muted)}
+.ruler .ticks span{width:0;display:flex;justify-content:center}
+.track-row-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem}
+.cards6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.card6{border:1px dashed var(--line);border-radius:6px;padding:8px 6px;min-height:72px;display:flex;flex-direction:column;gap:4px;font-size:.72rem;line-height:1.35;min-width:0}
+.card6.filled{border-style:solid}
+.card6 .t{font-weight:600}
+@media(max-width:560px){.cards6{grid-template-columns:repeat(3,1fr)}}
+
+/* 업로드 · 분석 */
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop b{font-weight:600}
+.files{display:flex;flex-direction:column;gap:8px}
+.file{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.file .fname{font-weight:600;font-size:.9rem;min-width:0}
+.file .finfo{font-size:.78rem;color:var(--muted)}
+.file .frange{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:.8rem}
+.file .frange input{width:140px}
+.progress{display:flex;gap:10px;align-items:center;font-size:.88rem}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin 1s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none;border-top-color:var(--line)}}
+.err{color:var(--risk);font-size:.85rem}
+.an-track{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.an-track dl{margin:0;display:grid;grid-template-columns:1fr;gap:4px 12px;font-size:.88rem}
+@media(min-width:720px){.an-track dl{grid-template-columns:120px 1fr}}
+.an-track dt{color:var(--muted);font-size:.78rem;padding-top:2px}
+.an-track dd{margin:0}
+.bul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+
+/* 폼 공통 */
+form.inline{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;align-items:end}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field label{font-size:.72rem;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+textarea{line-height:1.55;min-height:76px;resize:vertical}
+textarea.mono{font-family:var(--f-mono);font-size:.78rem;line-height:1.5;min-height:200px}
+.check{flex-direction:row;align-items:center;gap:6px}
+.check input{width:auto}
+.btn{appearance:none;font:inherit;font-size:.88rem;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--surface);border-radius:6px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.plain{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details.add summary{cursor:pointer;font-size:.85rem;font-weight:600;color:var(--accent);list-style:none}
+details.add summary::-webkit-details-marker{display:none}
+details.add summary::before{content:"+ "}
+details.add[open] summary{margin-bottom:10px}
+.toast{font-size:.82rem;color:var(--safe);min-height:1.2em}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.checklist li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.checklist .box{width:16px;height:16px;border:1.5px solid var(--muted);border-radius:3px;margin-top:4px}
+.checklist .box.ok{background:var(--safe);border-color:var(--safe)}
+.where{font-size:.8rem;color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+
+/* ===== 화면 틀 ===== */
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:24px 14px 18px;display:flex;flex-direction:column;gap:22px}
+.side .idband{display:block;border:0;padding:0 10px}
+.side .idband h1{font-size:1.35rem}
+.side .idmeta{flex-direction:column;gap:0;font-size:.82rem;margin-top:4px}
+.side .dream{font-size:.85rem}
+.side .sample-box{margin-top:auto;padding:12px;border-radius:10px;background:var(--fit-bg);align-items:stretch;flex-direction:column;gap:8px}
+.side .sample-flag{padding:0;background:none;white-space:normal}
+.side .sample-box .btn{white-space:normal}
+.tabs{flex-direction:column;gap:2px;border:0;margin:0;overflow:visible}
+.tab,.tab[aria-current]{display:flex;align-items:center;gap:11px;border:0;margin:0;border-radius:8px;padding:10px;text-align:left;width:100%}
+.tab:hover{background:var(--bg);color:var(--ink)}
+.tab[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tab svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab .short{display:none}
+.main{min-width:0;padding:28px 32px 56px}
+.main>#view{max-width:1060px;margin:0 auto}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap}
+.page-head h2{font-size:1.6rem;letter-spacing:-.01em}
+.page-head p{color:var(--muted);font-size:.92rem;margin-top:2px}
+.split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:start}
+.stack>.toast:empty,.panel>.toast:empty{display:none}
+.panel.open-form{border-color:var(--accent)}
+.sr-file{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;padding:0;border:0}
+.sr-file:focus-visible+label,.btn:has(+.sr-file:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.sumline{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.88rem;color:var(--muted)}
+.sumline b{color:var(--ink);font-family:var(--f-mono);font-weight:600}
+.subtabs{display:flex;gap:4px;background:var(--line);padding:4px;border-radius:10px;align-self:flex-start;max-width:100%;overflow-x:auto}
+.subtab{appearance:none;border:0;background:none;font:inherit;font-size:.9rem;font-weight:500;color:var(--muted);padding:7px 14px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.subtab[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600}
+/* 접히는 기록 카드 */
+details.tcard{padding:0;gap:0}
+details.tcard>summary{list-style:none;cursor:pointer;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:4px 14px;align-items:center;border-radius:8px}
+details.tcard>summary::-webkit-details-marker{display:none}
+details.tcard>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px)}
+details.tcard[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.tcard>summary:hover{background:var(--bg)}
+details.tcard .t{font-weight:600}
+details.tcard .sub{font-size:.8rem;color:var(--muted)}
+.tcard-side{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tcard-body{padding:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+@media(max-width:1080px) and (min-width:861px){.shell{grid-template-columns:200px minmax(0,1fr)}.main{padding-inline:22px}.split{grid-template-columns:1fr}}
+@media(max-width:860px){
+ .shell{display:block;min-height:0}
+ .side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px;gap:10px}
+ .side .idband{padding:0}
+ .side .idband .label{display:none}
+ .side .idmeta{flex-direction:row;gap:0 10px}
+ .side .dream{margin-top:2px}
+ .side .sample-box{margin:0;padding:8px 12px;flex-direction:row;align-items:center;justify-content:space-between}
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ .tab,.tab[aria-current]{flex-direction:column;gap:2px;padding:6px 2px;font-size:.72rem;justify-content:center;text-align:center;min-height:50px}
+ .tab .long{display:none}.tab .short{display:inline}
+ .main{padding:18px 16px calc(92px + env(safe-area-inset-bottom,0px))}
+ .page-head h2{font-size:1.35rem}
+ .split{grid-template-columns:1fr}
+ .seg{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+ .segbtn{flex:none}
+}
+@media(max-width:560px){details.tcard>summary{grid-template-columns:minmax(0,1fr) 14px}.tcard-side{grid-row:2;justify-content:flex-start}.tform .half{grid-column:1/-1}}
+
+/* ===== 홈 구역 ===== */
+.home{display:flex;flex-direction:column;gap:28px}
+.home-write{background:var(--accent-soft);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.home-write .memo-form input{background:var(--surface);border-color:var(--accent);padding:13px 14px}
+.home-write h2,.home-sec>.panel-head h2{font-size:1.15rem}
+.home-write .hint{font-size:.85rem;color:var(--muted);margin-top:2px}
+.home-write .quick{gap:10px}
+.home-write .qbtn{border:1px solid transparent;border-radius:10px;padding:12px}
+.home-write .qbtn:hover{border-color:var(--tc,var(--ink))}
+.home-write .qbtn b{color:var(--tc,var(--ink))}
+.home-sec{display:flex;flex-direction:column;gap:12px;min-width:0}
+.home .split{gap:28px}
+.home .split>.stack{gap:28px}
+.home-day{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.home-day h3{font-size:.85rem;padding:9px 16px;background:color-mix(in srgb,var(--line) 45%,var(--surface));color:var(--ink)}
+.home-row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 16px;border-top:1px solid var(--line)}
+.home-row .chip{justify-self:start;margin-top:2px}
+.home-row .txt b{font-weight:600}
+.home-row .txt span{display:block;font-size:.82rem;color:var(--muted)}
+.home-row .act{display:flex;gap:4px;align-items:center}
+.todo{background:var(--fit-bg);border-radius:12px;padding:6px 16px}
+.todo .linkbtn{display:block;width:100%;padding:12px 0}
+.todo .linkbtn+.linkbtn{border-top:1px solid color-mix(in srgb,var(--fit) 25%,transparent)}
+.todo .top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:4px;font-size:.8rem;color:var(--muted)}
+.todo b{font-weight:600;display:block}
+.todo .miss{font-size:.82rem;color:var(--fit);display:block}
+@media(max-width:560px){.home-write{padding:16px}.home-row{grid-template-columns:minmax(0,1fr) auto}.home-row .chip{grid-column:1/-1}}
+
+/* ===== PDF 저장 ===== */
+.pdf-btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.pdf-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.side{position:relative}.side>.pdf-btn{position:absolute;top:14px;right:16px;padding:6px 10px;font-size:.8rem}.side .idband h1{padding-right:120px}}
+#pdf-dialog{border:0;border-radius:14px;padding:24px;width:min(420px,calc(100vw - 32px));background:var(--surface);color:var(--ink)}
+#pdf-dialog::backdrop{background:rgba(10,16,32,.5)}
+#pdf-dialog form{display:flex;flex-direction:column;gap:16px}
+#pdf-dialog .opts{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px}
+#pdf-dialog .opts label{display:flex;gap:10px;align-items:center;padding:11px 14px;cursor:pointer}
+#pdf-dialog .opts label+label{border-top:1px solid var(--line)}
+#pdf-dialog .opts input{width:18px;height:18px;flex:none}
+#snack{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);width:max-content;background:var(--ink);color:var(--surface);border-radius:10px;padding:12px 16px;font-size:.92rem;box-shadow:0 8px 24px rgba(10,16,32,.28)}
+#snack button{appearance:none;border:0;background:none;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px;white-space:nowrap}
+.remind{background:var(--surface);border:1.5px solid var(--fit);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
+@media(max-width:860px){#snack{bottom:calc(76px + env(safe-area-inset-bottom,0px));width:calc(100vw - 32px);justify-content:space-between}}
+@media print{#snack{display:none!important}}
+#print-root{display:none}
+@page{size:A4;margin:12mm 13mm 15mm;@bottom-right{content:counter(page) " / " counter(pages);font-size:8pt;color:#5A6479}}
+@media print{
+ :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#F3F5F8;--surface:#fff;--ink:#15203B;--muted:#5A6479;--line:#D5DAE4;--accent:#2C47D0;--accent-soft:#E7EBFC;--safe:#1C855A;--fit:#8F5D0C;--reach:#C2410C;--risk:#A31545;--safe-bg:#E3F4EC;--fit-bg:#FBF0DC;--reach-bg:#FDE9DD;--risk-bg:#FBE3EA;color-scheme:light}
+ html,body{background:#fff!important}
+ body{font-size:10pt;line-height:1.5}
+ .shell,#pdf-dialog{display:none!important}
+ #print-root{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#print-root h1,#print-root h2,#print-root h3{line-height:1.3}
+.p-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2.5px solid var(--ink);padding-bottom:8px}
+.p-head h1{font-size:21pt}.p-head h1 small{font-size:10pt;font-weight:400;color:var(--muted);margin-left:8px}
+.p-head .goal{text-align:right;font-size:9pt;color:var(--muted)}.p-head .goal b{display:block;font-size:12.5pt;color:var(--accent)}
+.p-sheet{min-height:266mm;display:flex;flex-direction:column;gap:12px}
+.p-page{break-before:page}
+#print-root>.p-page:first-of-type{break-before:auto}
+.p-title{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2.5px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+.p-title h2{font-size:15pt}.p-title span{font-size:8.5pt;color:var(--muted)}
+.p-h{font-size:11pt!important;font-weight:700;margin-bottom:5px!important;break-after:avoid}
+.p-h small{font-size:8pt;font-weight:400;color:var(--muted);margin-left:6px}
+.p-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.p-nums{display:grid;grid-template-columns:repeat(4,1fr);background:var(--accent-soft);border-radius:6px}
+.p-nums div{padding:7px 12px}.p-nums div+div{border-left:1px solid #fff}
+.p-nums span{font-size:8pt;color:var(--muted)}.p-nums b{display:block;font-size:15pt;line-height:1.25}
+.p-two .legend{font-size:8pt;gap:10px}
+.p-bars{display:grid;grid-template-columns:44px 1fr 34px;gap:4.5px 8px;align-items:center;font-size:8.5pt}
+.p-bars i{height:7px;border-radius:4px;background:var(--line);overflow:hidden;display:block}.p-bars i u{display:block;height:100%;background:var(--accent)}
+.p-bars b{text-align:right;font-weight:600}
+.p-map{table-layout:fixed;font-size:7.8pt!important;line-height:1.35;border:1px solid var(--line)}
+.p-map th,.p-map td{border:1px solid var(--line);padding:4px 5px!important;vertical-align:top}
+.p-map thead th{background:var(--bg);text-align:center;color:var(--ink);font-weight:600;font-size:8.5pt;letter-spacing:0}
+.p-map tbody th{width:58px;font-size:8.5pt;font-weight:600;color:var(--tc);letter-spacing:0;white-space:normal;vertical-align:middle}
+.p-map td div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-map td div+div{margin-top:3px;padding-top:3px;border-top:1px dotted var(--line)}
+.p-map td div.one{display:flex;gap:4px}.p-map .one span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p-map .one em{flex:none}
+.p-map em{font-style:normal;color:var(--muted)}
+.p-box{break-inside:avoid;border-radius:6px;padding:9px 12px;font-size:9pt}
+.p-box.good{background:var(--safe-bg)}.p-box.ask{background:var(--fit-bg)}
+.p-box ul{margin:0;padding-left:1.15em}.p-box li{margin-bottom:3px}
+.p-path{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:9.5pt}.p-path span{color:var(--muted);font-size:8.5pt}
+.p-note{flex:1;min-height:26mm;display:flex;flex-direction:column}
+.p-lines{flex:1;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;padding:0 10px}.p-lines i{flex:1;border-bottom:1px solid var(--line)}.p-lines i:last-child{border:0}
+.p-years{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.p-years h3{font-size:11pt;background:var(--ink);color:#fff;border-radius:5px;padding:4px 10px;margin-bottom:8px}
+.p-years .sem{break-inside:avoid;margin-bottom:12px}
+.p-years .sem p{display:flex;justify-content:space-between;font-size:9pt;font-weight:600;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.p-tb{font-size:8.8pt!important}.p-tb th,.p-tb td{padding:3.5px 4px!important;vertical-align:middle}.p-tb tr{break-inside:avoid}
+.p-years td:first-child span{color:var(--muted);font-size:7.8pt;margin-left:4px}
+.p-type{margin-bottom:16px}
+.p-type>h3{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5pt;padding:5px 11px;border-radius:5px;color:var(--tc);background:color-mix(in srgb,var(--tc) 11%,#fff);break-after:avoid}
+.p-type>h3 small{font-size:8.5pt;font-weight:400;color:var(--muted)}
+.p-rec{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;padding:9px 4px;border-bottom:1px solid var(--line);break-inside:avoid;font-size:9pt}
+.p-rec .when{font-size:8.3pt;color:var(--muted);line-height:1.5}.p-rec .when b{display:block;color:var(--ink);font-size:10pt}
+.p-rec .t{font-weight:700;font-size:10.3pt;margin-bottom:3px}.p-rec .t small{font-weight:400;font-size:8.5pt;color:var(--muted);margin-left:6px}
+.p-rec dl{margin:0;display:grid;grid-template-columns:84px 1fr;gap:1.5px 8px}
+.p-rec dt{color:var(--muted);font-size:8.5pt}.p-rec dd{margin:0;white-space:pre-wrap}
+.p-rec .gap{font-size:8.3pt;color:var(--fit);margin-top:3px}
+</style>
+
+<div class="shell">
+  <div class="side">
+    <header class="idband">
+      <div class="label">진로 설계 포트폴리오</div>
+      <h1 id="h-name">—</h1>
+      <div class="idmeta" id="h-meta"></div>
+      <p class="dream" id="h-dream"></p>
+    </header>
+    <nav class="tabs" id="tabs" aria-label="주요 메뉴">
+      <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="long">홈</span><span class="short">홈</span></button>
+      <button class="tab" data-tab="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><span class="long">활동 기록</span><span class="short">기록</span></button>
+      <button class="tab" data-tab="grades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V9M17 20V5"/></svg><span class="long">성적</span><span class="short">성적</span></button>
+      <button class="tab" data-tab="univ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V17c3 2 7 2 10 0v-5.500"/></svg><span class="long">대학 지원</span><span class="short">대학</span></button>
+      <button class="tab" data-tab="summary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 5"/></svg><span class="long">종합 분석</span><span class="short">분석</span></button>
+      <button class="tab" data-tab="data"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><span class="long">내 정보 · 백업</span><span class="short">내 정보</span></button>
+    </nav>
+    <button class="btn ghost pdf-btn" type="button" data-pdf><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/></svg>PDF로 저장</button>
+    <div class="sample-box" id="h-sample">
+      <span class="sample-flag">샘플 데이터를 보는 중</span>
+      <button class="btn sm" id="start-mine" data-armed="0">내 기록 시작하기</button>
+    </div>
+  </div>
+  <main class="main"><div id="view"></div></main>
+</div>
+<dialog id="pdf-dialog" aria-labelledby="pdf-title"></dialog>
+<div id="snack" role="status" hidden></div>
+<div id="print-root"></div>
+
+<script>
+/* ================= 날짜 도구 ================= */
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const TODAY_ISO=iso(TODAY);
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const parseD=s=>new Date(s+"T00:00:00");
+const schoolYearOf=d=>d.getMonth()+1>=3?d.getFullYear():d.getFullYear()-1;
+function semOf(dateStr,entry){if(!dateStr||!entry)return null;const d=parseD(dateStr);if(isNaN(d))return null;
+  const g=schoolYearOf(d)-entry+1;if(g<1||g>3)return null;const m=d.getMonth()+1;return `${g}-${m>=3&&m<=8?1:2}`}
+const WD=["일","월","화","수","목","금","토"];
+const fmtDay=s=>{const d=parseD(s);return `${d.getMonth()+1}.${pad(d.getDate())} ${WD[d.getDay()]}`};
+
+/* ================= 상수 ================= */
+const SEMS=["1-1","1-2","2-1","2-2","3-1","3-2"];
+const AREAS=["국어","영어","수학","사회","과학","한국사","전문","기타"];
+const REFLECT={all:"전 과목",core:"국·영·수 + 전문교과",major:"전문교과만"};
+const KEY="career-portfolio-v1", DRAFT_KEY="career-portfolio-drafts";
+
+/* 기록 유형 정의: 폼, 카드, 완성도가 모두 여기서 나온다 */
+const TYPES={
+ "수행평가":{tab:"tasks",tok:"task",
+  basic:[{k:"subject",l:"과목",t:"subject",req:1,ph:"예: 편집"},{k:"mode",l:"형태",t:"select",o:["개인","모둠"]},{k:"title",l:"과제명",req:1,w:"half",ph:"예: 같은 소스 두 가지 편집"},{k:"score",l:"점수 · 성취",ph:"18 / 20, A"},{k:"role",l:"내 역할",ph:"모둠이면 맡은 일"}],
+  did:[{k:"process",l:"과정",t:"ta",ph:"어떤 주제로, 어떤 순서로 했나요? 어려웠던 점과 해결한 방법도 적어 보세요."},{k:"result",l:"결과물",t:"ta",ph:"영상 2편, 기획서 1쪽처럼 구체적으로"},{k:"link",l:"결과물 링크",t:"url",ph:"유튜브 · 구글 드라이브 주소"}],
+  reflect:[{k:"learned",l:"배운 점",t:"ta",ph:"이 과제를 하기 전과 후에 생각이 어떻게 달라졌나요?"},{k:"career",l:"진로 연결",t:"ta",ph:"희망 진로와 어떻게 이어지나요? 다음에 해보고 싶은 것은?"},{k:"feedback",l:"선생님 피드백",t:"ta",w:"wide",ph:"선생님이 해주신 말이나 채점 코멘트"}],
+  core:["process","result","learned","career"],sub:r=>[r.subject,r.mode].filter(Boolean).join(" · "),chip:r=>r.score},
+ "독서":{tab:"reading",tok:"read",
+  basic:[{k:"title",l:"책 제목",req:1,w:"half"},{k:"author",l:"저자"},{k:"subject",l:"관련 과목",t:"subject",ph:"예: 독서, 편집"}],
+  did:[{k:"motive",l:"읽게 된 계기",t:"ta",ph:"수업, 추천, 궁금증 등 왜 이 책을 골랐나요?"},{k:"content",l:"인상 깊은 내용",t:"ta",ph:"기억에 남는 내용을 내 말로 요약해 보세요."}],
+  reflect:[{k:"thought",l:"내 생각 · 질문",t:"ta",ph:"동의하거나 반대하는 점, 새로 생긴 질문"},{k:"follow",l:"이어진 활동",t:"ta",ph:"이 책을 읽고 해 본 것: 다른 책, 실습, 탐구, 발표"}],
+  core:["motive","content","thought","follow"],sub:r=>[r.author,r.subject].filter(Boolean).join(" · ")},
+ "자율":{tab:"creative",tok:"auto",
+  basic:[{k:"title",l:"활동명",req:1,w:"half",ph:"예: 학급 회의 영상 기록"},{k:"role",l:"내 역할",w:"half"}],
+  did:[{k:"process",l:"한 일",t:"ta"},{k:"result",l:"결과",t:"ta"}],
+  reflect:[{k:"learned",l:"배운 점",t:"ta"},{k:"career",l:"진로 연결",t:"ta"}],
+  core:["process","learned","career"],sub:r=>r.role},
+ "진로":{tab:"creative",tok:"career",
+  basic:[{k:"title",l:"활동명",req:1,w:"half",ph:"예: 방송국 견학"},{k:"kind",l:"형태",t:"select",o:["직업체험","특강","진로검사","현장실습","진로상담","학과 탐색","기타"]},{k:"place",l:"장소 · 기관"}],
+  did:[{k:"process",l:"한 일",t:"ta"},{k:"learned",l:"알게 된 점",t:"ta"}],
+  reflect:[{k:"change",l:"진로 생각의 변화",t:"ta",ph:"생각이 바뀌거나 더 굳어진 점"},{k:"next",l:"다음 계획",t:"ta"}],
+  core:["process","learned","change"],sub:r=>[r.kind,r.place].filter(Boolean).join(" · ")},
+ "동아리":{tab:"creative",tok:"club",
+  basic:[{k:"club",l:"동아리명",req:1,ph:"예: 영상제작 동아리"},{k:"role",l:"역할",ph:"부원, 부장, 편집 PD"},{k:"title",l:"활동 주제",req:1,w:"half"}],
+  did:[{k:"process",l:"한 일",t:"ta"},{k:"result",l:"결과물",t:"ta"},{k:"link",l:"결과물 링크",t:"url"}],
+  reflect:[{k:"learned",l:"배운 점",t:"ta"},{k:"career",l:"진로 연결",t:"ta"}],
+  core:["process","result","learned","career"],sub:r=>[r.club,r.role].filter(Boolean).join(" · ")},
+ "자격증·수상":{tab:"creative",tok:"cert",
+  basic:[{k:"title",l:"이름",req:1,w:"half",ph:"예: GTQ 1급"},{k:"kind",l:"종류",t:"select",o:["국가기술자격","민간자격","교내 수상","교외 수상"]},{k:"org",l:"발급 · 주최"}],
+  did:[{k:"process",l:"준비 과정",t:"ta"}],reflect:[{k:"learned",l:"의미 · 활용",t:"ta"}],
+  core:[],sub:r=>[r.kind,r.org].filter(Boolean).join(" · ")},
+ "메모":{tab:"today",tok:"memo",basic:[{k:"title",l:"메모",req:1,w:"wide"}],did:[],reflect:[],core:[],sub:()=>""}
+};
+const TAB_TYPES={tasks:["수행평가"],reading:["독서"],creative:["자율","진로","동아리","자격증·수상"]};
+const BRIEF_KEYS=["learned","change","thought","process","content","result","career"];
+const brief=r=>{for(const k of BRIEF_KEYS)if((r[k]||"").trim())return r[k].trim();return r.desc||""};
+const heading=r=>r.type==="동아리"&&r.club?`${r.club} · ${r.title}`:(r.title||"");
+const fillCount=r=>(TYPES[r.type]?.core||[]).filter(k=>(r[k]||"").trim()).length;
+
+/* ================= 샘플 데이터 (가상의 학생 · 가상의 대학) ================= */
+function makeSample(){
+  const entry=schoolYearOf(TODAY)-2;
+  const sd=(sem,m,day)=>{const[g,t]=sem.split("-").map(Number);return `${entry+g-1+(t===2&&m<3?1:0)}-${pad(m)}-${pad(day)}`};
+  const ago=n=>iso(addDays(TODAY,-n));
+  const R=o=>({related:true,...o,sem:o.sem||semOf(o.date,entry)});
+  const grades=[
+    ["1-1","국어","국어",4,4],["1-1","영어","영어",4,4],["1-1","수학","수학",4,5],["1-1","통합사회","사회",3,3],["1-1","통합과학","과학",3,4],["1-1","성공적인 직업생활","전문",2,3],["1-1","영상 제작 기초","전문",4,3],["1-1","미술 창작","기타",2,2],
+    ["1-2","국어","국어",4,4],["1-2","영어","영어",4,4],["1-2","수학","수학",4,4],["1-2","통합사회","사회",3,3],["1-2","통합과학","과학",3,4],["1-2","정보 처리와 관리","전문",3,3],["1-2","영상 제작 기초","전문",4,2],
+    ["2-1","문학","국어",3,3],["2-1","영어Ⅰ","영어",3,4],["2-1","수학Ⅰ","수학",3,4],["2-1","한국사","한국사",3,3],["2-1","촬영","전문",4,2],["2-1","편집","전문",4,2],["2-1","영상 연출","전문",3,2],
+    ["2-2","독서","국어",3,3],["2-2","영어Ⅱ","영어",3,3],["2-2","확률과 통계","수학",3,4],["2-2","한국사","한국사",3,3],["2-2","촬영","전문",4,2],["2-2","편집","전문",4,1],["2-2","방송 콘텐츠 제작","전문",3,2],
+    ["3-1","화법과 작문","국어",3,2],["3-1","영어 독해와 작문","영어",3,3],["3-1","경제","사회",2,3],["3-1","영상 콘텐츠 제작","전문",5,1],["3-1","모션 그래픽","전문",4,2],["3-1","미디어 콘텐츠 기획","전문",3,2]
+  ].map(r=>({sem:r[0],subject:r[1],area:r[2],units:r[3],grade:r[4]}));
+  const records=[
+    R({type:"수행평가",sem:"2-1",date:sd("2-1",4,17),subject:"편집",mode:"개인",title:"같은 소스 두 가지 편집",score:"19 / 20",role:"촬영본 선별과 두 버전 편집 전체",
+      process:"같은 등교 장면 촬영본을 긴장감 있는 버전과 코믹한 버전으로 편집했다. 컷 길이, 음악, 효과음만 바꾸고 화면은 똑같이 썼다.",result:"2분 영상 2편, 편집 의도 설명서 1쪽",
+      learned:"같은 화면도 컷 길이와 소리만으로 전혀 다른 감정이 생긴다는 것을 직접 확인했다.",career:"편집자가 이야기의 의미를 만드는 사람이라는 걸 알게 되어 PD보다 편집자 쪽으로 관심이 옮겨갔다.",feedback:"두 버전의 차이를 평균 컷 길이로 비교한 점이 좋았음"}),
+    R({type:"수행평가",sem:"2-2",date:sd("2-2",10,2),subject:"독서",mode:"모둠",title:"미디어 리터러시 토론",score:"B",role:"반론 담당, 근거 자료 조사",
+      process:"'알고리즘 추천은 확증편향을 강화한다' 논제로 4인 토론을 했다. 상대 팀 주장에 대한 반론 3개를 준비했다.",result:"토론 개요서, 반론 카드 3장",
+      learned:"추천 알고리즘이 무엇을 보여주는지보다 무엇을 안 보여주는지가 더 중요하다는 걸 알았다."}),
+    R({type:"수행평가",sem:"3-1",date:sd("3-1",5,28),subject:"영상 콘텐츠 제작",mode:"모둠",title:"지역 소상공인 홍보영상",score:"A",role:"팀장 · 기획과 편집 총괄",
+      process:"학교 앞 분식집 사장님을 인터뷰해 30초 홍보영상을 기획했다. 촬영 일정 조율, 콘티 작성, 최종 편집과 색보정을 맡았다.",result:"30초 홍보영상, 실제 가게 SNS에 게시",
+      learned:"의뢰인이 원하는 것과 내가 만들고 싶은 것 사이를 조율하는 과정이 가장 어려웠다. 수정 요청을 세 번 반영했다.",career:"실제 의뢰인이 있는 영상을 만들어 보니 편집 현장에서도 PD·작가와 소통하는 능력이 중요하겠다고 느꼈다.",feedback:"기획부터 납품까지 책임감 있게 이끔"}),
+    R({type:"수행평가",date:ago(5),subject:"미디어 콘텐츠 기획",mode:"개인",title:"졸업 포트폴리오 영상 기획안 발표",role:"",
+      process:"3년간 만든 영상 중 5편을 골라 2분 쇼릴로 묶는 기획안을 발표했다.",result:"",learned:"",career:""}),
+    R({type:"독서",sem:"1-2",date:sd("1-2",11,8),title:"미디어의 이해",author:"마셜 매클루언",subject:"영상 제작 기초",motive:"수업에서 '미디어는 메시지다'라는 말을 듣고 원문이 궁금했다.",
+      content:"매체의 형식 자체가 사람의 감각과 생각을 바꾼다는 주장.",thought:"숏폼이 우리의 집중 시간을 바꾸는 것도 같은 원리가 아닐까?",follow:"숏폼과 롱폼 시청 습관을 반 친구 20명에게 설문해 발표했다."}),
+    R({type:"독서",sem:"2-1",date:sd("2-1",5,20),title:"영화의 이해",author:"루이스 자네티",subject:"편집",motive:"편집 수업에서 몽타주 이론을 더 알고 싶었다.",
+      content:"편집 장의 연속 편집과 몽타주의 차이.",thought:"내가 무의식적으로 쓰던 점프컷에도 의도가 필요하다는 걸 알았다.",follow:"'같은 소스 두 가지 편집' 수행평가에 적용했다."}),
+    R({type:"독서",sem:"2-2",date:sd("2-2",12,3),title:"팩트풀니스",author:"한스 로슬링",subject:"독서",related:false,motive:"독서 시간 추천 도서.",content:"데이터를 볼 때 생기는 10가지 본능적 오해.",thought:"",follow:""}),
+    R({type:"독서",sem:"3-1",date:sd("3-1",4,12),title:"STORY",author:"로버트 맥키",subject:"미디어 콘텐츠 기획",motive:"다큐 기획안의 이야기 구조가 약하다는 피드백을 받았다.",
+      content:"장면마다 가치의 전환이 있어야 이야기가 움직인다는 원칙.",thought:"30초 광고에도 전환이 하나는 있어야 한다.",follow:""}),
+    R({type:"자율",sem:"1-2",date:sd("1-2",9,15),title:"학급 회의 영상 기록",role:"기록 담당",process:"매달 학급 회의를 촬영하고 3분 요약 영상으로 만들어 반 단체방에 공유했다.",learned:"긴 회의를 짧게 줄일 때 무엇을 버릴지 정하는 것이 편집의 핵심이었다.",career:""}),
+    R({type:"자율",sem:"2-2",date:sd("2-2",10,20),title:"학교 축제 홍보영상 제작 지원",role:"촬영 보조",process:"학생회 요청으로 축제 홍보 티저 촬영을 도왔다.",result:"30초 티저 1편",learned:"",career:""}),
+    R({type:"진로",sem:"1-1",date:sd("1-1",4,22),title:"진로 적성검사",kind:"진로검사",place:"학교",process:"커리어넷 직업흥미검사를 했다.",learned:"예술형과 탐구형이 높게 나왔다.",change:"막연히 유튜버를 생각했는데, 만드는 과정 자체에 흥미가 있다는 걸 알았다.",next:""}),
+    R({type:"진로",sem:"2-1",date:sd("2-1",6,11),title:"방송 편집자 진로 특강",kind:"특강",place:"학교 강당",process:"지상파 편집감독의 특강을 듣고 질문했다.",learned:"방송 편집은 하루 10시간 넘게 화면을 보는 일이고, 작가와 소통이 절반이라고 했다.",change:"PD보다 편집자가 더 나에게 맞는다고 생각하게 됐다.",next:"편집 툴 자격증과 포트폴리오 준비"}),
+    R({type:"진로",sem:"3-1",date:sd("3-1",6,19),title:"후반작업 스튜디오 탐방",kind:"직업체험",place:"OO포스트프로덕션",process:"색보정실과 편집실을 견학하고 신입 편집자 인터뷰를 했다.",learned:"신입은 대부분 어시스턴트로 시작하고, 학력보다 포트폴리오를 많이 본다고 했다.",change:"대학에서 이론과 협업 경험을 쌓고 싶다는 생각이 더 굳어졌다.",next:"전공 학과 설명회 참석"}),
+    R({type:"진로",date:ago(12),title:"대학 학과 설명회",kind:"학과 탐색",place:"온라인",process:"관심 대학 두 곳의 영상학과 설명회를 들었다.",learned:"",change:"",next:""}),
+    R({type:"동아리",sem:"1-1",date:sd("1-1",5,9),club:"영상제작 동아리 '프레임'",role:"부원",title:"학교 행사 스케치 영상",process:"체육대회 스케치 촬영 보조를 했다.",result:"3분 스케치 영상",learned:"현장에서는 다시 찍을 수 없어서 미리 동선을 짜야 한다는 걸 배웠다.",career:""}),
+    R({type:"동아리",sem:"2-1",date:sd("2-1",4,3),club:"방송부",role:"편집 PD",title:"교내 방송 정기 편집",process:"주 1회 교내 방송 편집과 자막 템플릿 제작을 맡았다.",result:"정기 방송 12회",learned:"마감이 있는 편집은 완벽보다 일정이 먼저라는 걸 배웠다.",career:"방송 편집 현장의 마감 리듬을 미리 경험했다."}),
+    R({type:"동아리",sem:"3-1",date:sd("3-1",4,8),club:"영상제작 동아리 '프레임'",role:"부장",title:"후배 대상 편집 기초 강의",process:"1학년 부원 대상으로 프리미어 편집 기초 강의를 4회 운영했다.",result:"강의 자료 4편",learned:"설명하려니 내가 감으로 하던 것을 원리로 정리해야 했다.",career:"나중에 어시스턴트를 가르치는 위치가 되어도 도움이 될 것 같다."}),
+    R({type:"동아리",date:ago(2),club:"영상제작 동아리 '프레임'",role:"부장",title:"후배 편집 강의 5회차 · 색보정",process:"색보정 기초를 실습 위주로 진행했다.",result:"",learned:"",career:""}),
+    R({type:"자격증·수상",sem:"2-1",date:sd("2-1",7,5),title:"GTQ 1급",kind:"민간자격",org:"한국생산성본부",process:"방학 전 6주 동안 주 3회 연습했다."}),
+    R({type:"자격증·수상",sem:"2-2",date:sd("2-2",11,28),title:"컴퓨터그래픽스운용기능사",kind:"국가기술자격",org:"한국산업인력공단"}),
+    R({type:"자격증·수상",sem:"3-1",date:sd("3-1",7,10),title:"교내 영상공모전 우수상",kind:"교내 수상",org:"서울디지털콘텐츠고",learned:"'우리 동네 1분' 다큐 부문"})
+  ];
+  const memos=[[0,"쇼릴에 넣을 영상 순서 정함 — 홍보영상을 맨 앞으로"],[1,"모션그래픽 수업에서 키프레임 이징 처음 제대로 이해함"],[3,"편집 강의 자료 색보정 편 만들기"],[4,"면접 예상 질문 3개 써 봄"],[6,"동아리 후배가 질문한 J컷/L컷 다시 설명하기"],[8,"자소서 대신 학생부 정리 시작"],[9,"방과후 촬영 실습 — 짐벌 균형 맞추는 법"],[11,"설명회에서 들은 학과 커리큘럼 메모"],[13,"영어 독해 단어 시험 18/20"],[15,"쇼릴 BGM 저작권 확인"],[16,"홍보영상 원본 백업"],[18,"중간고사 끝"],[20,"국어 화법 발표 준비"],[22,"촬영 수업 조명 3점 조명 실습"],[25,"색보정 LUT 직접 만들어 봄"],[27,"동아리 신입 면접 도움"],[30,"진로 상담 — 수시 지원 대학 이야기"],[33,"편집 단축키 정리표 업데이트"],[36,"축제 스케치 촬영"],[40,"모의 면접 1차"],[45,"방학 계획: 포트폴리오 영상 3편"],[52,"기말고사 끝"],[60,"스튜디오 탐방 후기 정리"],[66,"영상공모전 출품"],[74,"모션그래픽 과제 제출"],[81,"학과 정보 찾아봄"],[90,"자막 템플릿 수정"],[101,"편집 공모전 아이디어"],[110,"카메라 설정 정리"],[118,"새 학기 목표 세움"]]
+    .map(([n,t])=>R({type:"메모",date:ago(n),title:t,related:false}));
+  return {meta:{sample:true,v:3,updated:TODAY_ISO},
+    student:{name:"김하늘",school:"서울디지털콘텐츠고등학교",dept:"VR콘텐츠디자인과",grade:3,entryYear:entry,dream:"방송 영상 편집자",dreamHistory:[{y:1,v:"유튜브 크리에이터"},{y:2,v:"방송 PD"},{y:3,v:"방송 영상 편집자"}]},
+    grades,records:[...records,...memos],
+    targets:[
+      {univ:"한빛대학교",dept:"미디어영상학과",kind:"4년제",tracks:[
+        {name:"특성화고교졸업자 전형",type:"교과",reflect:"core",cut50:2.2,cut70:2.4,quota:3,compete:11.3,year:2026},
+        {name:"학생부종합(일반)",type:"학종",reflect:"all",cut50:2.6,cut70:2.9,quota:12,compete:18.5,year:2026}]},
+      {univ:"누리대학교",dept:"영상콘텐츠학과",kind:"4년제",tracks:[
+        {name:"특성화고교졸업자 전형",type:"교과",reflect:"core",cut50:2.7,cut70:2.9,quota:4,compete:7.8,year:2026},
+        {name:"학생부종합(미디어인재)",type:"학종",reflect:"all",cut50:3.0,cut70:3.3,quota:8,compete:9.4,year:2026}]},
+      {univ:"동녘대학교",dept:"디지털콘텐츠학과",kind:"4년제",tracks:[
+        {name:"학생부교과(지역균형)",type:"교과",reflect:"all",cut50:3.2,cut70:3.5,quota:10,compete:6.1,year:2026},
+        {name:"특성화고교졸업자 전형",type:"교과",reflect:"core",cut50:3.0,cut70:3.3,quota:2,compete:5.5,year:2026}]},
+      {univ:"가람전문대학교",dept:"방송영상과",kind:"전문대",tracks:[
+        {name:"특성화고 전형",type:"교과",reflect:"major",cut50:2.4,cut70:2.8,quota:15,compete:9.0,year:2026},
+        {name:"실기 전형",type:"실기",reflect:"all",cut50:null,cut70:null,quota:10,compete:12.0,year:2026}]}
+    ],
+    analyses:[{id:"sample-1",created:ago(3),univ:"누리대학교",dept:"영상콘텐츠학과",kind:"4년제",files:["누리대_2027_수시모집요강.pdf (예시)"],sample:true,result:{
+      docYear:"2027학년도 수시 모집요강 · 2026학년도 입시결과 (예시)",
+      tracks:[
+        {name:"특성화고교졸업자 전형",type:"교과",quota:4,eligibility:"특성화고 동일계열 졸업(예정)자",eligibleForMe:"가능",method:"학생부 교과 100%",reflectSubjects:"국어·영어·수학 + 전문교과 상위 10과목",reflectKey:"core",gradeWeights:"학년 구분 없음",minScore:null,cut50:2.7,cut70:2.9,compete:7.8,myConverted:2.31,myConvertedNote:"반영 교과 전체 단위수 가중 평균(추정, 상위 10과목 선택 규칙은 적용하지 않음)",verdict:"안정",reasons:["반영 교과 환산 등급이 70% 컷보다 약 0.6 좋음","전문교과 성적이 꾸준히 1~2등급"]},
+        {name:"학생부종합(미디어인재)",type:"학종",quota:8,eligibility:"고교 졸업(예정)자",eligibleForMe:"가능",method:"1단계 서류 100%(3배수), 2단계 서류 70% + 면접 30%",reflectSubjects:"정성평가",reflectKey:"all",gradeWeights:null,minScore:null,cut50:3.0,cut70:3.3,compete:9.4,myConverted:2.88,myConvertedNote:"전 과목 단위수 가중 평균",verdict:"적정",reasons:["등급은 70% 컷 안쪽","진로 일관성(편집 수행평가 → 진로 특강 → 스튜디오 탐방)이 서류 평가 요소와 맞음","면접 30%라 결과물 설명 준비가 중요"]}
+      ],
+      strengths:["전문교과 성적 상승과 실제 의뢰 영상 제작 경험","자격증 2개로 기술 역량 증빙"],
+      risks:["수학 등급이 4등급대로 전 과목 평균을 끌어내림","학종 면접에서 쇼릴을 보여줄 수 있는지 요강에 명시 없음"],
+      actions:["특성화고 전형 지원 자격(동일계열 기준학과 목록)에 VR콘텐츠디자인과가 포함되는지 입학처에 확인","면접 대비: 홍보영상 제작 과정을 1분 답변으로 정리"],
+      interviewPoints:["같은 소스 두 가지 편집에서 배운 편집의 의미","의뢰인 수정 요청 3회를 어떻게 반영했는지"],
+      missingInfo:["2026학년도 70% 컷은 입학처 입시결과 자료 기준, 2027학년도 모집인원 변동 확인 필요"]}}]
+  };
+}
+function makeEmpty(){return {meta:{sample:false,v:2,updated:TODAY_ISO},student:{name:"",school:"",dept:"",grade:3,entryYear:schoolYearOf(TODAY)-2,dream:"",dreamHistory:[]},grades:[],records:[],targets:[],analyses:[]}}
+
+/* ================= 상태 ================= */
+let D;
+const ui={formOpen:false,gradeAdd:null,uv:"plan",lastRec:"tasks",editIdx:null,seg:{creative:"자율"},f:{sem:"전체",sub:"전체"},prefill:null,convertFrom:null,drafts:{},flash:"",aiOut:{},
+  u:{univ:"",dept:"",kind:"4년제",files:[],paste:"",busy:false,progress:"",error:"",ctl:null,showIdx:null}};
+ui.openCards=new Set();
+/* 파일 저장: 일반 브라우저의 내려받기. 저장이 끝났는지는 알 수 없어 confirmed:false로 표시 */
+const BROWSER_SAVE={confirmed:false,async save({filename,data}){const u=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+const CAP={sample:null,limits:null,downloads:BROWSER_SAVE};
+
+function normalize(o){
+  const d={...makeEmpty(),...o};
+  d.meta={...(o.meta||{})};
+  d.student={...makeEmpty().student,...(o.student||{})};
+  if(!o.records&&Array.isArray(o.activities)){d.records=o.activities.map(a=>a.type==="동아리"&&!a.club?{...a,club:a.title}:a)}
+  d.records=(d.records||[]).map(r=>({related:false,...r}));
+  delete d.activities;
+  d.grades=Array.isArray(d.grades)?d.grades:[];d.targets=Array.isArray(d.targets)?d.targets:[];d.analyses=Array.isArray(d.analyses)?d.analyses:[];
+  d.targets.forEach(t=>t.tracks=t.tracks||[]);
+  return d}
+function load(){try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);D=(o.meta?.sample&&o.meta?.v!==3)?makeSample():normalize(o);if(D.meta?.sample&&D.student.dept==="영상콘텐츠과")D.student.dept="VR콘텐츠디자인과";return}}catch(e){}D=makeSample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){snack("이 브라우저에 기록을 저장하지 못했어요. '내 정보'에서 백업 파일을 저장하세요.")}}
+try{ui.drafts=JSON.parse(localStorage.getItem(DRAFT_KEY)||"{}")||{}}catch(e){ui.drafts={}}
+function saveDrafts(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(ui.drafts))}catch(e){}}
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f2=v=>v==null||isNaN(v)?"—":Number(v).toFixed(2);
+
+/* ================= 기록 보호: 삭제 되돌리기 · 백업 알림 ================= */
+let UNDO=[],snackTimer=0;
+function snack(msg,undo){const el=document.getElementById("snack");clearTimeout(snackTimer);el.innerHTML=`<span>${esc(msg)}</span>${undo?'<button type="button" id="undo">되돌리기</button>':""}`;el.hidden=false;
+  if(undo)document.getElementById("undo").onclick=runUndo;snackTimer=setTimeout(hideSnack,undo?12000:6000)}
+function hideSnack(){UNDO=[];clearTimeout(snackTimer);document.getElementById("snack").hidden=true}
+function removeWithUndo(label,remove,putBack){remove();UNDO.push({owner:D.records,putBack});commit();snack(UNDO.length>1?`${label} 지웠어요. (되돌릴 수 있는 삭제 ${UNDO.length}건)`:`${label} 지웠어요.`,true)}
+function runUndo(){const u=UNDO.pop();if(!u)return hideSnack();
+  if(u.owner!==D.records){hideSnack();return snack("그 사이 기록이 새로 바뀌어 되돌릴 수 없어요.")}
+  u.putBack();D.meta.sinceBackup=(D.meta.sinceBackup||0)+1;save();
+  const f=document.getElementById("f-rec");if(!f||f.dataset.mode==="new")show(current); /* 고치는 중인 글은 건드리지 않는다 */
+  if(UNDO.length)snack(`되돌렸어요. 앞서 지운 ${UNDO.length}건이 더 있어요.`,true);else snack("되돌렸어요.")}
+function putRecord(i,x){D.records.splice(i,0,x);ui.aiOut={};if(ui.editIdx!=null&&ui.editIdx>=i)ui.editIdx++;if(ui.convertFrom!=null&&ui.convertFrom>=i)ui.convertFrom++}
+function replaceAll(next,label){const old=D;hideSnack();D=next;ui.drafts={};saveDrafts();commit();UNDO=[{owner:D.records,putBack(){D=old}}];snack(label,true)}
+const BACKUP_DAYS=14;
+const daysSince=d=>Math.round((TODAY-parseD(d))/864e5);
+function backupInfo(){const m=D.meta||{};return m.lastBackup?`마지막 백업: ${m.lastBackup}${daysSince(m.lastBackup)>0?` (${daysSince(m.lastBackup)}일 전)`:" (오늘)"}`:"아직 백업한 적이 없어요."}
+function backupReminder(){const m=D.meta||{};if(m.sample||D.records.length+D.grades.length<3||(m.snooze&&m.snooze>TODAY_ISO))return"";
+  const n=m.lastBackup?daysSince(m.lastBackup):null;if(n!=null&&(n<BACKUP_DAYS||!m.sinceBackup))return"";
+  return`<section class="remind"><div><b>${n==null?"아직 백업한 적이 없어요":`백업한 지 ${n}일 지났어요`}</b><p class="small muted">기기를 초기화하거나 인터넷 기록을 지우면 사라져요. 파일로 저장해 본인의 개인 구글 드라이브에 보관하세요.</p></div><div class="btnrow"><button class="btn plain sm" id="remind-later">3일 뒤에 알림</button><button class="btn sm" id="remind-save">백업 파일 저장</button></div></section>`}
+
+/* ================= 계산 ================= */
+const pick={all:()=>true,core:r=>["국어","영어","수학","전문"].includes(r.area),major:r=>r.area==="전문"};
+function wavg(rows){let u=0,s=0;rows.forEach(r=>{const g=+r.grade,n=+r.units;if((r.scale||9)===activeGradeScale()&&(r.kind||"학기 성적")==="학기 성적"&&g>=1&&g<=activeGradeScale()&&n>0){u+=n;s+=n*g}});return u?s/u:null}
+function myGrade(reflect){return wavg(D.grades.filter(r=>(pick[reflect]||pick.all)(r)))}
+function semSeries(reflect){return SEMS.map(s=>({sem:s,v:wavg(D.grades.filter(r=>r.sem===s&&pick[reflect](r)))})).filter(p=>p.v!=null)}
+function classify(my,cut70){if(activeGradeScale()!==9)return "비교보류";if(my==null||cut70==null)return null;const d=my-cut70;if(d<=-0.3)return"안정";if(d<=0.1)return"적정";if(d<=0.6)return"소신";return"도전"}
+function allTracks(){const out=[];D.targets.forEach((t,ti)=>t.tracks.forEach((k,ki)=>{const my=k.myOverride??myGrade(k.reflect);out.push({t,k,ti,ki,my,cls:classify(my,k.cut70),gap:(my!=null&&k.cut70!=null)?my-k.cut70:null})}));return out}
+const latestGradeSem=()=>SEMS.filter(s=>D.grades.some(g=>g.sem===s)).at(-1);
+const curSem=()=>semOf(TODAY_ISO,D.student.entryYear)||latestGradeSem()||"3-1";
+const recs=types=>D.records.map((r,i)=>({r,i})).filter(x=>types.includes(x.r.type));
+const byDate=(a,b)=>(b.r.date||"").localeCompare(a.r.date||"")||SEMS.indexOf(b.r.sem)-SEMS.indexOf(a.r.sem);
+
+function insights(){
+  const out=[];const all=myGrade("all"),maj=myGrade("major"),core=myGrade("core");const ser=semSeries("all");
+  if(ser.length>=2){const d=ser[0].v-ser.at(-1).v;
+    if(d>=0.3)out.push({c:"good",h:`성적 상승 추세 (${ser[0].sem} ${f2(ser[0].v)} → ${ser.at(-1).sem} ${f2(ser.at(-1).v)})`,b:"학생부종합에서 성장하는 학생이라는 근거로 쓸 수 있습니다. 무엇을 바꿔서 올랐는지 면접에서 말할 수 있게 정리하세요."});
+    else if(d<=-0.3)out.push({c:"warn",h:`성적 하락 추세 (${ser[0].sem} → ${ser.at(-1).sem})`,b:"교과 전형에서 불리할 수 있습니다. 하락 원인을 설명할 활동이나 다른 강점을 함께 준비하세요."});
+    else out.push({c:"",h:"성적이 학기별로 고르게 유지됨",b:"교과 전형에서 안정적인 지표입니다."})}
+  if(all!=null&&maj!=null&&all-maj>=0.3)out.push({c:"good",h:`전문교과가 전체보다 ${f2(all-maj)}등급 높음`,b:"전공 반영 비중이 큰 전형(특성화고 전형, 전문대 학과별 전형)을 우선 검토하세요."});
+  if(maj!=null&&all!=null&&maj-all>=0.3)out.push({c:"warn",h:"전문교과가 전체 평균보다 낮음",b:"희망 전공과 성적 근거가 어긋나 보일 수 있습니다. 전공 관련 활동을 더 선명하게 기록하세요."});
+  const weak=["국어","영어","수학"].map(a=>({a,v:wavg(D.grades.filter(r=>r.area===a&&["2-2","3-1"].includes(r.sem)))})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v)[0];
+  if(weak&&core!=null&&weak.v-core>=0.8)out.push({c:"warn",h:`최근 ${weak.a} 등급 ${f2(weak.v)}`,b:`국·영·수를 반영하는 전형에서 환산 등급을 끌어내립니다. 3-2 성적이 반영되는 정시·추가 모집, 전문대 수시 2차를 생각한다면 ${weak.a} 성적을 우선 관리하세요.`});
+  const acts=D.records.filter(r=>r.type!=="메모");
+  if(acts.length){const r=acts.filter(a=>a.related).length/acts.length;
+    out.push({c:r>=0.7?"good":"warn",h:`기록의 전공 연계율 ${Math.round(r*100)}%`,b:r>=0.7?"진로 일관성이 뚜렷합니다. 독서 → 수행평가 → 진로활동이 어떻게 이어지는지 한 문장으로 말할 수 있게 하세요.":"전공과 무관한 활동이 많습니다. 활동마다 희망 진로와의 연결점을 찾아 기록하세요."})}
+  const books=D.records.filter(r=>r.type==="독서");
+  if(books.length){const f=books.filter(b=>(b.follow||"").trim()).length;
+    if(f<books.length)out.push({c:f/books.length>=0.5?"":"warn",h:`독서 후 이어진 활동 ${f}/${books.length}권`,b:"읽고 끝난 책보다 실습이나 탐구로 이어진 책이 학종에서 훨씬 강합니다. '이어진 활동' 칸이 빈 책을 채워 보세요."})}
+  const thin=acts.filter(r=>TYPES[r.type]?.core.length&&fillCount(r)<=1).length;
+  if(thin)out.push({c:"warn",h:`내용이 거의 빈 기록 ${thin}건`,b:"제목만 있는 기록은 면접 때 기억나지 않습니다. 홈의 '더 채우면 좋은 기록'에서 하나씩 채우세요."});
+  const four=allTracks().filter(x=>x.t.kind==="4년제"&&x.cls);
+  if(four.length&&!four.some(x=>x.cls==="안정"))out.push({c:"warn",h:"4년제 안정 지원 후보가 없음",b:"현재 목표 전형이 모두 적정 이상입니다. 입결이 낮은 대학이나 반영 과목이 유리한 전형을 추가로 찾아보세요."});
+  return out}
+function sixCards(){
+  const four=allTracks().filter(x=>x.t.kind==="4년제"&&x.cls).sort((a,b)=>a.gap-b.gap);const by=c=>four.filter(x=>x.cls===c);
+  const plan=[...by("소신").slice(0,2),...by("적정").slice(0,3),...by("안정").slice(0,2)];
+  const extra=four.filter(x=>!plan.includes(x)&&x.cls!=="도전");while(plan.length<6&&extra.length)plan.push(extra.shift());
+  return plan.slice(0,6).sort((a,b)=>b.gap-a.gap)}
+
+/* ================= 공통 조각 ================= */
+function header(){
+  const s=D.student;
+  document.getElementById("h-name").textContent=s.name||"이름을 입력하세요";
+  document.getElementById("h-meta").innerHTML=[s.school,s.dept,s.grade?`${s.grade}학년`:""].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("");
+  document.getElementById("h-dream").innerHTML=s.dream?`희망 진로 <b>${esc(s.dream)}</b>`:"";
+  document.getElementById("h-sample").hidden=!D.meta?.sample;
+}
+function stats(){
+  const all=myGrade("all"),core=myGrade("core"),maj=myGrade("major");const ser=semSeries("all");const d=ser.length>=2?ser[0].v-ser.at(-1).v:null;
+  return`<section class="stats">
+   <div class="stat"><span class="label">전 과목 평균</span><span class="v">${f2(all)}</span><span class="d">단위수 가중 · ${activeGradeScale()}등급제</span></div>
+   <div class="stat"><span class="label">국·영·수 + 전문</span><span class="v">${f2(core)}</span><span class="d">특성화고 전형 주 반영</span></div>
+   <div class="stat"><span class="label">전문교과</span><span class="v">${f2(maj)}</span><span class="d">전공 적합성 지표</span></div>
+   <div class="stat"><span class="label">1학년 → 최근</span><span class="v ${d>0?"up":d<0?"down":""}">${d==null?"—":(d>0?"▲ ":d<0?"▼ ":"")+Math.abs(d).toFixed(2)}</span><span class="d">${ser.length?`${ser[0].sem} → ${ser.at(-1).sem}`:"성적 입력 필요"}</span></div>
+  </section>`}
+function trendChart(W=600,H=230){
+  const a=semSeries("all"),m=semSeries("major");
+  if(!a.length)return`<p class="muted small">성적을 입력하면 학기별 추이가 표시됩니다.</p>`;
+  const sems=SEMS.filter(s=>a.some(p=>p.sem===s)||m.some(p=>p.sem===s));
+  const vals=[...a,...m].map(p=>p.v);const yMax=Math.max(5,Math.ceil(Math.max(...vals)));
+  const L=36,R=16,T=20,B=30;
+  const x=i=>L+(sems.length===1?(W-L-R)/2:i*(W-L-R)/(sems.length-1));const y=v=>T+(v-1)/(yMax-1)*(H-T-B);
+  let g="";for(let v=1;v<=yMax;v++)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-10}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${v}</text>`;
+  sems.forEach((s,i)=>g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${s}</text>`);
+  const line=(ser,col,dash,below)=>{const pts=ser.map(p=>[x(sems.indexOf(p.sem)),y(p.v)]);
+    return`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="5 4"':""} stroke-linejoin="round"/>`+
+      pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pts.length-1?5:3.5}" fill="${i===pts.length-1?col:"var(--surface)"}" stroke="${col}" stroke-width="2"/>`).join("")+
+      `<text x="${pts.at(-1)[0]-8}" y="${pts.at(-1)[1]+(below?20:-10)}" text-anchor="end" font-size="12" font-weight="600" fill="${col}" font-family="IBM Plex Mono,monospace">${ser.at(-1).v.toFixed(2)}</text>`};
+  return`<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="학기별 등급 추이">${g}${line(a,"var(--accent)",false,m.length&&a.at(-1).v>=m.at(-1).v)}${m.length?line(m,"var(--safe)",true,a.at(-1).v<m.at(-1).v):""}</svg></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>전 과목</span><span><i style="background:var(--safe)"></i>전문교과</span><span>위로 갈수록 좋은 등급</span></div>`}
+const pageHead=(h,p,act="")=>`<div class="page-head"><div><h2>${h}</h2><p>${p}</p></div>${act?`<div class="btnrow">${act}</div>`:""}</div>`;
+const tyChip=t=>`<span class="chip ty ty-${TYPES[t]?.tok||"memo"}">${esc(t)}</span>`;
+
+/* ================= 오늘 ================= */
+function dayCounts(){const m={};D.records.forEach(r=>{if(r.date)m[r.date]=(m[r.date]||0)+1});return m}
+function streak(){const m=dayCounts();let d=new Date(TODAY);if(!m[iso(d)])d=addDays(d,-1);let n=0;while(m[iso(d)]){n++;d=addDays(d,-1)}return n}
+function heatmap(){
+  const m=dayCounts();const WEEKS=18;const dow=(TODAY.getDay()+6)%7;const start=addDays(TODAY,-dow-(WEEKS-1)*7);
+  let cells="";let total=0,days=0;
+  for(let i=0;i<WEEKS*7;i++){const d=addDays(start,i);const k=iso(d);const n=m[k]||0;const fut=d>TODAY;if(!fut&&n){total+=n;days++}
+    cells+=`<i class="${fut?"future":n>=3?"l3":n===2?"l2":n===1?"l1":""}${k===TODAY_ISO?" today":""}" title="${fmtDay(k)} · ${n}건"></i>`}
+  return`<div class="heat" role="img" aria-label="최근 ${WEEKS}주 기록 달력: ${days}일 동안 ${total}건">${cells}</div>
+   <div class="btnrow" style="justify-content:space-between"><span class="small muted">최근 ${WEEKS}주 · ${days}일 기록 · ${total}건</span>
+   <span class="heat-legend">적음 <i style="background:var(--line)"></i><i class="l1" style="background:color-mix(in srgb,var(--accent) 35%,var(--line))"></i><i style="background:color-mix(in srgb,var(--accent) 65%,var(--line))"></i><i style="background:var(--accent)"></i> 많음</span></div>`}
+function today(){
+  const d=TODAY;const sem=curSem();const todayN=D.records.filter(r=>r.date===TODAY_ISO).length;const st=streak();
+  const semN=t=>D.records.filter(r=>r.type===t&&r.sem===sem).length;
+  const quick=[["수행평가","task"],["독서","read"],["자율","auto"],["진로","career"],["동아리","club"]];
+  const thin=D.records.map((r,i)=>({r,i})).filter(x=>TYPES[x.r.type]?.core.length&&fillCount(x.r)<TYPES[x.r.type].core.length).sort(byDate).slice(0,4);
+  const recent=D.records.map((r,i)=>({r,i})).filter(x=>x.r.date).sort(byDate).slice(0,18);
+  const [g,t]=sem.split("-");
+  const LIM=8;const shown=ui.allRecent?recent:recent.slice(0,LIM);
+  const groups=[];shown.forEach(x=>{const g=groups.at(-1);if(g&&g.date===x.r.date)g.items.push(x);else groups.push({date:x.r.date,items:[x]})});
+  const dayName=k=>k===TODAY_ISO?"오늘":k===iso(addDays(TODAY,-1))?"어제":fmtDay(k);
+  return`<div class="home">
+  ${pageHead(`${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`,`${g}학년 ${t}학기 · 오늘 기록 ${todayN}건${st?` · ${st}일 연속 기록 중`:""}`)}
+  ${backupReminder()}
+  <section class="home-write">
+   <div><h2>오늘 있었던 일</h2><p class="hint">한 줄만 적어 두고, 나중에 수행평가나 독서 기록으로 옮길 수 있어요.</p></div>
+   <form class="memo-form" id="f-memo"><input id="memo-in" placeholder="오늘 수업이나 활동에서 있었던 일 한 줄" aria-label="한 줄 메모" autocomplete="off"><button class="btn" type="submit">기록</button></form>
+   ${ui.flash?`<span class="toast" id="memo-toast" role="status">${esc(ui.flash)}</span>`:""}
+   <div><h3 style="margin-bottom:8px">종류를 골라 자세히 쓰기</h3>
+   <div class="quick">${quick.map(([ty,tok])=>`<button class="qbtn ty-${tok}" data-new="${ty}"><b>${ty}</b><span>이번 학기 ${semN(ty)}건</span></button>`).join("")}
+    <button class="qbtn" data-grade-add="manual"><b>성적</b><span>${D.grades.filter(x=>x.sem===sem).length}과목 입력</span></button></div></div>
+  </section>
+  <div class="split">
+   <section class="home-sec"><div class="panel-head"><h2>최근 기록</h2><span class="label">제목을 누르면 고칠 수 있어요</span></div>
+    ${groups.length?groups.map(gp=>`<div class="home-day"><h3>${dayName(gp.date)}</h3>${gp.items.map(x=>`<div class="home-row">${tyChip(x.r.type)}${x.r.type==="메모"
+      ?`<span class="txt">${esc(x.r.title)}</span><span class="act"><select class="mini-select" data-convert="${x.i}" aria-label="메모를 기록으로 옮기기"><option value="">옮기기…</option>${["수행평가","독서","자율","진로","동아리"].map(t=>`<option>${t}</option>`).join("")}</select><button class="del" data-del-memo="${x.i}" aria-label="메모 삭제">×</button></span>`
+      :`<button class="linkbtn txt" data-edit="${x.i}"><b>${esc(heading(x.r))}</b><span>${esc(brief(x.r).slice(0,70))}</span></button>`}</div>`).join("")}</div>`).join(""):`<p class="small muted">아직 기록이 없습니다. 위 칸에 오늘 있었던 일을 한 줄 적어 보세요.</p>`}
+    ${recent.length>LIM?`<button class="btn plain" id="recent-more">${ui.allRecent?"접기":`이전 기록 ${recent.length-LIM}건 더 보기`}</button>`:""}
+   </section>
+   <div class="stack">
+    <section class="home-sec"><div class="panel-head"><h2>더 채우면 좋은 기록</h2></div>
+     ${thin.length?`<div class="todo">${thin.map(x=>{const core=TYPES[x.r.type].core;return`<button class="linkbtn" data-edit="${x.i}"><span class="top"><span>${esc(x.r.type)}</span><span class="num">${fillCount(x.r)}/${core.length}</span></span><b>${esc(heading(x.r))}</b><span class="miss">빈 칸: ${esc(core.filter(k=>!(x.r[k]||"").trim()).map(k=>fieldLabel(x.r.type,k)).join(", "))}</span></button>`}).join("")}</div>`:`<p class="small muted">모든 기록이 채워져 있어요.</p>`}
+    </section>
+    <section class="home-sec"><h2>기록 달력</h2><div class="panel">${heatmap()}</div></section>
+   </div>
+  </div></div>`}
+const fieldLabel=(t,k)=>[...TYPES[t].basic,...TYPES[t].did,...TYPES[t].reflect].find(f=>f.k===k)?.l||k;
+
+/* ================= 한눈에 ================= */
+function summary(){
+  const ins=insights();const tr=allTracks().filter(x=>x.cls).sort((a,b)=>a.gap-b.gap);const hist=D.student.dreamHistory||[];
+  const types=Object.keys(TYPES).filter(t=>t!=="메모");
+  return`${pageHead("종합 분석","성적과 활동을 모아 강점과 보완할 점을 보여 줍니다.")}${stats()}
+  <div class="grid2">
+   <section class="panel"><div class="panel-head"><h2>전략 포인트</h2><span class="label">기록을 바탕으로 자동 분석</span></div>
+    ${ins.length?`<ul class="insights">${ins.map(i=>`<li class="${i.c}"><div><b>${esc(i.h)}</b><p class="small muted">${esc(i.b)}</p></div></li>`).join("")}</ul>`:`<p class="muted small">성적과 활동을 입력하면 분석이 표시됩니다.</p>`}
+   </section>
+   <section class="panel"><h2>학기별 등급 추이</h2>${trendChart()}</section>
+  </div>
+  <div class="grid2">
+   <section class="panel"><h2>3년의 기록</h2>
+    <div class="tablewrap"><table><thead><tr><th>구분</th><th class="n">기록</th><th class="n">전공 연계</th><th class="n">빈 칸 없음</th></tr></thead><tbody>
+    ${types.map(t=>{const rs=D.records.filter(r=>r.type===t);const c=TYPES[t].core.length;return`<tr><td>${tyChip(t)}</td><td class="n">${rs.length}</td><td class="n">${rs.filter(r=>r.related).length}</td><td class="n">${c?rs.filter(r=>fillCount(r)===c).length:"—"}</td></tr>`}).join("")}
+    </tbody></table></div></section>
+   <section class="panel"><h2>진로 희망 변화</h2>
+    ${hist.length?`<div class="tablewrap"><table><tbody>${hist.map(h=>`<tr><td class="num muted" style="width:60px">${h.y}학년</td><td>${esc(h.v)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">진로가 바뀐 계기를 진로활동 기록의 '진로 생각의 변화'와 연결해 설명할 수 있으면 학종에서 강점이 됩니다.</p>`:`<p class="muted small">'내 정보'에서 학년별 진로 희망을 입력하세요.</p>`}</section>
+  </div>
+  <section class="panel"><div class="panel-head"><h2>목표 전형 한눈에</h2><button class="btn ghost sm" data-go="univ">대학 지원으로</button></div>
+   ${tr.length?`<div class="tablewrap"><table><thead><tr><th>대학 · 학과</th><th>전형</th><th class="n">내 등급</th><th class="n">70% 컷</th><th>판정</th></tr></thead><tbody>
+   ${tr.map(x=>`<tr><td>${esc(x.t.univ)}<br><span class="muted small">${esc(x.t.dept)}</span></td><td>${esc(x.k.name)}<br><span class="muted small">${x.k.myOverride!=null?"AI 환산":esc(REFLECT[x.k.reflect]||"")}</span></td><td class="n">${f2(x.my)}</td><td class="n">${f2(x.k.cut70)}</td><td><span class="chip c-${x.cls}">${x.cls}</span></td></tr>`).join("")}
+   </tbody></table></div>`:`<p class="muted small">'대학 지원'에서 목표 대학을 추가하세요.</p>`}
+  </section>`}
+
+/* ================= 성적 ================= */
+function grades(){
+  const bySem=SEMS.map(s=>({s,rows:D.grades.map((r,i)=>({...r,i})).filter(r=>r.sem===s)})).filter(x=>x.rows.length);
+  const areaAvg=AREAS.map(a=>({a,v:wavg(D.grades.filter(r=>r.area===a)),n:D.grades.filter(r=>r.area===a).length})).filter(x=>x.v!=null);
+  const photoOn=ui.gradeAdd==="photo"||PHOTO.busy;const manOn=!photoOn&&ui.gradeAdd==="manual";
+  return`${pageHead("성적","등급 흐름을 보고 과목별 성적을 관리합니다.",`<button class="btn ${manOn?"plain":""}" data-grade-add="${manOn?"":"manual"}" aria-expanded="${manOn}">${manOn?"입력 닫기":"과목 추가"}</button><button class="btn ${photoOn?"plain":"ghost"}" data-grade-add="${photoOn?"":"photo"}" aria-expanded="${photoOn}" ${PHOTO.busy?"disabled":""}>${photoOn?"사진 등록 닫기":"사진으로 등록"}</button>`)}
+  ${manOn?`<section class="panel open-form"><h2>과목 추가</h2>
+    <form class="inline" id="f-grade">
+     <div class="field"><label for="g-sem">학기</label><select id="g-sem">${SEMS.map(s=>`<option ${s===curSem()?"selected":""}>${s}</option>`).join("")}</select></div>
+     <div class="field"><label for="g-sub">과목명</label><input id="g-sub" required placeholder="예: 촬영"></div>
+     <div class="field"><label for="g-area">영역</label><select id="g-area">${AREAS.map(s=>`<option>${s}</option>`).join("")}</select></div>
+     <div class="field"><label for="g-units">단위수</label><input id="g-units" type="number" min="1" max="10" value="3" required></div>
+     <div class="field"><label for="g-grade">석차등급</label><input id="g-grade" type="number" min="1" max="${activeGradeScale()}" placeholder="1~${activeGradeScale()}"></div>
+     <button class="btn" type="submit">추가</button>
+    </form></section>`:""}
+  <span class="toast" role="status">${esc(ui.flash)}</span>
+  ${photoOn?photoPanel():""}${stats()}
+  <div class="grid2">
+   <section class="panel"><h2>학기별 등급 추이</h2>${trendChart()}</section>
+   <section class="panel"><h2>교과 영역별 평균</h2>
+    <div class="tablewrap"><table><thead><tr><th>영역</th><th class="n">과목</th><th class="n">평균</th><th style="width:45%"></th></tr></thead><tbody>
+    ${areaAvg.map(x=>`<tr><td>${x.a}</td><td class="n">${x.n}</td><td class="n">${f2(x.v)}</td><td><div style="height:8px;border-radius:4px;background:var(--line);overflow:hidden"><div style="height:100%;width:${Math.max(4,(activeGradeScale()-x.v)/(activeGradeScale()-1)*100)}%;background:${x.a==="전문"?"var(--safe)":"var(--accent)"}"></div></div></td></tr>`).join("")}
+    </tbody></table></div><p class="note">막대가 길수록 좋은 등급입니다. 성취도(A~E)만 있는 과목은 등급을 비워 두면 평균에서 빠집니다.</p>
+   </section>
+  </div>
+  <section class="panel"><div class="panel-head"><h2>과목별 성적</h2><span class="label">${D.grades.length}과목</span></div>
+   ${bySem.length?[...bySem].reverse().map(b=>`<div><h3 style="margin-bottom:4px">${b.s} <span class="muted small num">평균 ${f2(wavg(b.rows))}</span></h3>
+    <div class="tablewrap"><table><thead><tr><th>과목</th><th>영역</th><th class="n">단위</th><th class="n">등급</th><th></th></tr></thead><tbody>
+    ${b.rows.map(r=>`<tr><td>${esc(r.subject)}${r.source?`<br><small class="muted">${esc(r.kind)} · ${r.scale}등급제${r.score!=null?" · 원점수 "+esc(r.score):""}${r.achievement?" · 성취도 "+esc(r.achievement):""}</small>`:""}</td><td class="muted">${esc(r.area)}</td><td class="n">${esc(r.units)}</td><td class="n ${r.grade&&r.grade<=2?"g1":r.grade>=5?"g5":""}">${r.grade||"—"}</td><td style="text-align:right"><button class="del" data-del-grade="${r.i}" aria-label="${esc(r.subject)} 삭제">×</button></td></tr>`).join("")}
+    </tbody></table></div></div>`).join(""):`<p class="muted small">아직 입력된 성적이 없습니다. '과목 추가'를 누르거나 '내 정보 · 백업'에서 학생부를 한꺼번에 불러오세요.</p>`}
+  </section>`}
+
+/* ================= 기록 탭 (수행평가 · 독서 · 창체) ================= */
+function fieldHTML(f,v,subs){
+  const id="r-"+f.k;const cls=f.w||"";const req=f.req?" required":"";const ph=f.ph?` placeholder="${esc(f.ph)}"`:"";
+  if(f.t==="ta")return`<div class="field ${cls}"><label for="${id}">${f.l}</label><textarea id="${id}"${ph}>${esc(v)}</textarea></div>`;
+  if(f.t==="select")return`<div class="field ${cls}"><label for="${id}">${f.l}</label><select id="${id}">${f.o.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+  if(f.t==="subject")return`<div class="field ${cls}"><label for="${id}">${f.l}</label><input id="${id}" list="sub-list" value="${esc(v)}"${req}${ph}></div>`;
+  return`<div class="field ${cls}"><label for="${id}">${f.l}</label><input id="${id}" type="${f.t==="url"?"url":"text"}" value="${esc(v)}"${req}${ph}></div>`}
+
+function recordView(tab){
+  const types=TAB_TYPES[tab];const type=types.length>1?(ui.seg[tab]||types[0]):types[0];const T=TYPES[type];
+  const editing=ui.editIdx!=null&&D.records[ui.editIdx]?.type===type;
+  const e=editing?D.records[ui.editIdx]:(ui.prefill?.type===type?ui.prefill:(ui.drafts[type]||{}));
+  const subs=[...new Set([...D.grades.map(g=>g.subject),...D.records.map(r=>r.subject).filter(Boolean)])];
+  const sem=curSem();
+  const all=recs([type]);
+  const list=all.filter(x=>(ui.f.sem==="전체"||x.r.sem===ui.f.sem)&&(ui.f.sub==="전체"||x.r.subject===ui.f.sub)).sort(byDate);
+  const c=T.core.length;const full=c?all.filter(x=>fillCount(x.r)===c).length:null;
+  let extra;
+  if(type==="수행평가"){const lt=latestGradeSem();const miss=lt?[...new Set(D.grades.filter(g=>g.sem===lt).map(g=>g.subject))].filter(s=>!all.some(x=>x.r.sem===lt&&x.r.subject===s)):[];
+    extra=miss.length?`<span>${lt} 미기록 과목 <b>${miss.length}</b> (${esc(miss.slice(0,3).join(", "))}${miss.length>3?" 외":""})</span>`:""}
+  else if(type==="독서")extra=`<span>활동으로 이어진 책 <b>${all.filter(x=>(x.r.follow||"").trim()).length}</b></span>`;
+  else extra=`<span>전공 연계 <b>${all.filter(x=>x.r.related).length}</b></span>`;
+  const seg=`<div class="seg" role="group" aria-label="기록 종류">${Object.values(TAB_TYPES).flat().map(t=>`<button class="segbtn ty-${TYPES[t].tok}" data-seg="${t}" aria-pressed="${t===type}">${t}<span class="num">${recs([t]).length}</span></button>`).join("")}</div>`;
+  const prefilled=ui.prefill?.type===type;const open=editing||prefilled||ui.formOpen;const hasDraft=!!ui.drafts[type];
+  const opt=(v,cur)=>`<option ${v===cur?"selected":""}>${esc(v)}</option>`;
+  const semDefault=e.sem||semOf(e.date,D.student.entryYear)||sem;
+  return`${pageHead("활동 기록","종류를 고르면 내 기록이 모여 보입니다. 기록을 누르면 내용이 펼쳐져요.",open?"":`<button class="btn" id="rec-open">${hasDraft?"작성하던 기록 이어 쓰기":`${type} 기록 추가`}</button>`)}
+  ${seg}
+  ${open?"":`<span class="toast" role="status">${esc(ui.flash)}</span>`}
+  ${open?`  <section class="panel open-form" id="rec-form-panel">
+   <div class="panel-head"><h2>${editing?`${type} 고치기`:`${type} 기록하기`}</h2>${editing?`<span class="editing-flag">수정 중 · ${esc(heading(e))}</span>`:ui.prefill?.type===type?`<span class="editing-flag">메모에서 옮기는 중</span>`:`<span class="label">작성 중인 내용은 자동으로 보관돼요</span>`}</div>
+   <form class="tform" id="f-rec" data-type="${esc(type)}" data-mode="${editing?"edit":ui.prefill?.type===type?"prefill":"new"}">
+    <datalist id="sub-list">${subs.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
+    <div class="field"><label for="r-sem">학기</label><select id="r-sem">${SEMS.map(s=>opt(s,semDefault)).join("")}</select></div>
+    <div class="field"><label for="r-date">날짜</label><input id="r-date" type="date" value="${esc(e.date||TODAY_ISO)}"></div>
+    ${T.basic.map(f=>fieldHTML(f,e[f.k]??"",subs)).join("")}
+    ${T.did.length?`<fieldset><legend>무엇을 했나</legend>${T.did.map(f=>fieldHTML(f,e[f.k]??"")).join("")}</fieldset>`:""}
+    ${T.reflect.length?`<fieldset><legend>돌아보기</legend>${T.reflect.map(f=>fieldHTML(f,e[f.k]??"")).join("")}</fieldset>`:""}
+    <div class="btnrow wide" style="justify-content:space-between">
+     <div class="field check"><input type="checkbox" id="r-rel" ${e.related===false?"":"checked"}><label for="r-rel">희망 진로와 관련 있음</label></div>
+     <div class="btnrow">${editing||ui.prefill?`<button class="btn plain" type="button" id="r-cancel">취소</button>`:`<button class="btn plain" type="button" id="r-clear">비우기</button><button class="btn plain" type="button" id="r-close">닫기</button>`}<button class="btn" type="submit">${editing?"고친 내용 저장":"기록 저장"}</button></div>
+    </div>
+   </form>
+   <span class="toast" role="status">${esc(ui.flash)}</span>
+  </section>`:""}
+  <section class="panel">
+   <div class="panel-head"><div><h2>내 ${type} 기록</h2><div class="sumline"><span>전체 <b>${all.length}</b></span><span>이번 학기 <b>${all.filter(x=>x.r.sem===sem).length}</b></span>${c?`<span>빈 칸 없는 기록 <b>${full}</b></span>`:""}${extra}</div></div>
+    <div class="tbar">
+     <div class="field"><label for="f-sem">학기</label><select id="f-sem">${["전체",...SEMS].map(s=>opt(s,ui.f.sem)).join("")}</select></div>
+     ${type==="수행평가"?`<div class="field"><label for="f-sub">과목</label><select id="f-sub">${["전체",...new Set(all.map(x=>x.r.subject).filter(Boolean))].map(s=>opt(s,ui.f.sub)).join("")}</select></div>`:""}
+    </div></div>
+   <span class="toast" id="ai-toast" role="status"></span>
+   <textarea class="mono" id="ai-prompt-box" readonly hidden style="min-height:120px" aria-label="복사할 요청문"></textarea>
+   <div class="tcards">${list.length?list.map(x=>recordCard(x.r,x.i)).join(""):`<p class="muted small">${all.length?"조건에 맞는 기록이 없습니다.":`아직 ${type} 기록이 없습니다. '${type} 기록 추가'를 눌러 첫 기록을 남겨 보세요.`}</p>`}</div>
+  </section>`}
+
+function recordCard(r,i){
+  const T=TYPES[r.type];const n=fillCount(r);const c=T.core.length;
+  const shown=[...T.basic.filter(f=>f.k==="role"&&r.role),...T.did,...T.reflect].filter(f=>f.k!=="link");
+  const chip=T.chip?.(r);const canAI=r.type!=="자격증·수상";
+  return`<details class="tcard" data-card="${i}" ${ui.openCards.has(r)||ui.aiOut[i]?"open":""}>
+   <summary><div style="min-width:0"><div class="t">${esc(heading(r))}</div><div class="sub">${esc([r.sem,r.date,T.sub(r)].filter(Boolean).join(" · "))}</div></div>
+    <div class="tcard-side">${chip?`<span class="chip c-neutral num">${esc(chip)}</span>`:""}${r.related?`<span class="chip c-안정">전공 연계</span>`:""}${c?`<div class="meter" title="기록 완성도">${T.core.map(k=>`<i class="${(r[k]||"").trim()?"on":""}"></i>`).join("")}<span class="small muted" style="margin-left:4px">${n}/${c}</span></div>`:""}</div></summary>
+   <div class="tcard-body">
+   <dl>${shown.map(f=>{const v=(r[f.k]||"").trim();const isCore=T.core.includes(f.k);if(!v&&!isCore)return"";return`<dt>${f.l}</dt><dd class="${v?"":"empty"}">${v?esc(v):"아직 안 썼어요"}</dd>`}).join("")}
+    ${r.link?`<dt>링크</dt><dd><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.link)}</a></dd>`:""}</dl>
+   ${ui.aiOut[i]?`<div class="ai-out" id="ai-out-${i}">${esc(ui.aiOut[i])}</div>`:`<div class="ai-out" id="ai-out-${i}" hidden></div>`}
+   <div class="btnrow" style="justify-content:flex-end">
+    <div class="btnrow">${canAI?`<button class="btn ghost sm" data-ai="${i}">${CAP.sample?"면접 답변 만들기":"면접 답변 요청문 복사"}</button>`:""}<button class="btn plain sm" data-edit="${i}">고치기</button><button class="btn plain sm" data-del="${i}" data-armed="0">삭제</button></div>
+   </div></div></details>`}
+
+function interviewPrompt(r){
+  const T=TYPES[r.type];const lines=[...T.basic,...T.did,...T.reflect].map(f=>(r[f.k]||"").trim()?`${f.l}: ${r[f.k]}`:"").filter(Boolean).join("\n");
+  return`나는 ${D.student.school||""} ${D.student.dept||""} 학생이고 희망 진로는 '${D.student.dream||"미정"}'이야. 아래는 내 ${r.type} 기록이야.
+
+${lines}
+
+1. 이 경험을 면접에서 1분 안에 말할 수 있는 답변으로 다듬어 줘. 내가 쓴 사실만 쓰고 없는 내용은 지어내지 마.
+2. 면접관이 이어서 물어볼 만한 꼬리 질문 3개를 알려 줘.
+3. 기록이 부족해서 답변이 약해지는 부분이 있으면, 내가 더 적어야 할 내용을 질문으로 알려 줘.
+마크다운 기호 없이 번호와 줄바꿈만 써서 답해 줘.`}
+
+/* ================= 대학 분석 ================= */
+function ruler(my,c50,c70){
+  const lo=1,hi=6;const p=v=>Math.min(100,Math.max(0,(v-lo)/(hi-lo)*100));
+  const band=(c50!=null&&c70!=null)?`<div class="band" style="left:${p(Math.min(c50,c70))}%;width:${Math.max(1,p(Math.max(c50,c70))-p(Math.min(c50,c70)))}%"></div>`:"";
+  const me=my!=null?`<div class="me" style="left:${p(my)}%"><span>${Number(my).toFixed(2)}</span></div>`:"";
+  return`<div class="ruler" aria-hidden="true"><div class="bar"></div>${band}${me}<div class="ticks">${[1,2,3,4,5,6].map(v=>`<span>${v}</span>`).join("")}</div></div>`}
+
+function univ(){
+  const U=ui.u;const six=sixCards();const cc=c=>six.filter(x=>x.cls===c).length;const jun=D.targets.filter(t=>t.kind==="전문대");
+  const shownIdx=U.showIdx!=null&&D.analyses[U.showIdx]?U.showIdx:(D.analyses.length?D.analyses.length-1:null);
+  const canRun=(U.files.length||U.paste.trim())&&U.univ.trim()&&!U.busy;
+  const sub=[["plan","내 지원 계획"],["analyze","모집요강 분석"],["consult","AI 상담"]];const uv=U.busy?"analyze":ui.uv;
+  return`${pageHead("대학 지원","목표 대학과 내 성적을 비교하고 지원 조합을 짭니다.")}
+  <div class="subtabs" role="group" aria-label="대학 지원 메뉴">${sub.map(([k,l])=>`<button class="subtab" data-uv="${k}" aria-pressed="${k===uv}" ${U.busy&&k!==uv?"disabled":""}>${l}</button>`).join("")}</div>
+  ${uv==="analyze"?`  <section class="panel">
+   <div class="panel-head"><h2>모집요강 · 입시결과 분석</h2><span class="label">관심 대학 자료를 올리면 내 성적과 비교해요</span></div>
+   <form class="inline" id="f-univ" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div class="field"><label for="u-univ">대학명</label><input id="u-univ" value="${esc(U.univ)}" placeholder="예: 누리대학교" list="univ-list"></div>
+    <div class="field"><label for="u-dept">관심 학과</label><input id="u-dept" value="${esc(U.dept)}" placeholder="예: 영상콘텐츠학과"></div>
+    <div class="field"><label for="u-kind">구분</label><select id="u-kind">${["4년제","전문대"].map(k=>`<option ${k===U.kind?"selected":""}>${k}</option>`).join("")}</select></div>
+    <datalist id="univ-list">${[...new Set(D.targets.map(t=>t.univ))].map(u=>`<option value="${esc(u)}">`).join("")}</datalist>
+   </form>
+   <label class="drop" id="drop" for="u-file"><b>수시 모집요강 · 입시결과 PDF나 표 캡처 이미지를 올리세요</b><span class="small muted">입학처 홈페이지나 대교협 '어디가'에서 받은 파일 · 여러 개 가능</span></label>
+   <input type="file" id="u-file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" multiple hidden>
+   ${U.files.length?`<div class="files">${U.files.map((f,i)=>`<div class="file"><div style="min-width:0"><div class="fname">${esc(f.name)}</div><div class="finfo">${f.status}</div></div><button class="del" data-rmfile="${i}" aria-label="${esc(f.name)} 빼기">×</button>
+     ${f.kind==="pdf"&&f.pages?`<div class="frange"><label for="fr-${i}">분석할 쪽</label><input id="fr-${i}" data-range="${i}" value="${esc(f.range||"")}" placeholder="비우면 학과 관련 쪽 자동 선택"></div>`:""}</div>`).join("")}</div>`:""}
+   <details class="add" ${U.paste?"open":""}><summary>파일 대신 표 내용을 붙여 넣기</summary>
+    <textarea id="u-paste" placeholder="입시결과 웹페이지의 표를 복사해 붙여 넣어도 됩니다.">${esc(U.paste)}</textarea></details>
+   <div class="btnrow">
+    ${CAP.sample?`<button class="btn" id="u-run" ${canRun?"":"disabled"}>내 성적과 분석하기</button>`:""}
+    <button class="btn ${CAP.sample?"ghost":""}" id="u-copy" ${(U.files.length||U.paste.trim())&&U.univ.trim()?"":"disabled"}>${CAP.sample?"채팅용 요청문 복사":"분석 요청문 복사"}</button>
+    ${U.busy?`<button class="btn plain" id="u-stop">멈추기</button>`:""}
+   </div>
+   ${U.busy?`<div class="progress"><span class="spinner"></span><span id="u-progress">${esc(U.progress||"자료를 읽는 중…")}</span></div>`:""}
+   ${U.error?`<p class="err" role="alert">${esc(U.error)}</p>`:""}
+   <span class="toast" id="u-toast" role="status"></span>
+   <textarea class="mono" id="u-prompt-box" readonly hidden aria-label="복사할 요청문"></textarea>
+   <p class="note">${CAP.sample?"분석은 내 Claude 계정 사용량을 씁니다. 처음 누르면 허용할지 묻는 창이 떠요. 대학 한 곳씩 분석하면 한도를 아낄 수 있어요.":"이 화면에서는 바로 분석할 수 없어요. 요청문을 복사해 Claude 채팅에 붙여 넣고, 같은 PDF를 함께 올리면 됩니다."} 스캔한 PDF는 글자를 읽지 못할 수 있어요. 그럴 땐 표 부분을 캡처한 이미지를 올리세요.</p>
+  </section>
+
+  ${shownIdx!=null?analysisView(D.analyses[shownIdx],shownIdx):""}
+  ${D.analyses.length>1?`<section class="panel"><h2>지난 분석</h2><div class="tablewrap"><table><tbody>${D.analyses.map((a,i)=>`<tr><td class="num muted">${esc(a.created)}</td><td>${esc(a.univ)} ${esc(a.dept)}</td><td style="text-align:right">${i===shownIdx?`<span class="small muted">보는 중</span>`:`<button class="btn plain sm" data-show-an="${i}">보기</button>`}</td></tr>`).join("")}</tbody></table></div></section>`:""}
+
+`:uv==="consult"?`  <section class="panel"><h2>전체 포트폴리오 AI 상담</h2>
+   <p class="small">모든 성적·기록·목표 대학을 담은 상담 요청문입니다. Claude 채팅에 붙여 넣으면 지원 전략과 남은 기간 준비 과제를 정리해 줍니다.</p>
+   <div class="btnrow"><button class="btn ghost" id="copy-all">상담 요청문 복사</button><span class="toast" id="all-toast" role="status"></span></div>
+   <textarea class="mono" id="all-box" readonly hidden aria-label="복사할 요청문"></textarea>
+  </section>`:`  <section class="panel"><div class="panel-head"><h2>수시 6장 조합</h2><span class="label">4년제 · 내 등급과 70% 컷 차이 순</span></div>
+   <div class="cards6">${Array.from({length:6},(_,i)=>{const x=six[i];return x?`<div class="card6 filled"><span class="chip c-${x.cls}">${x.cls}</span><span class="t">${esc(x.t.univ)}</span><span class="muted">${esc(x.k.name)}</span></div>`:`<div class="card6"><span class="muted">빈 카드</span></div>`}).join("")}</div>
+   <p class="small">${six.length?`현재 조합: 소신 ${cc("소신")} · 적정 ${cc("적정")} · 안정 ${cc("안정")}. ${six.length<6?`남은 ${6-six.length}장을 채울 4년제 전형을 더 찾아보세요.`:""}`:"4년제 목표 전형을 추가하면 조합이 만들어집니다."}${jun.length?` 전문대(${jun.map(t=>esc(t.univ)).join(", ")})는 6회 제한에 들어가지 않습니다.`:""}</p>
+   <p class="note">판정: 내 등급이 70% 컷보다 0.3 이상 좋으면 안정, 0.1 낮은 데까지 적정, 0.6 낮은 데까지 소신, 그보다 낮으면 도전. 학종·실기는 정성평가라 등급은 참고용입니다.</p>
+  </section>
+  <section class="panel"><div class="panel-head"><h2>목표 대학 입결 비교</h2><span class="label">막대: 50~70% 컷 · 세로선: 내 등급</span></div>
+   ${D.targets.length?D.targets.map((t,ti)=>`<div class="target"><div class="target-head"><h3>${esc(t.univ)} ${esc(t.dept)}<span class="kind">${esc(t.kind)}</span></h3><button class="del small" data-del-target="${ti}">대학 삭제</button></div>
+    ${t.tracks.map((k,ki)=>{const my=k.myOverride??myGrade(k.reflect);const c=classify(my,k.cut70);return`<div class="track"><div class="track-info"><b>${esc(k.name)}</b><span class="meta">${esc(k.type)} · ${k.myOverride!=null?"AI 환산 등급":"반영 "+esc(REFLECT[k.reflect]||"")} · ${k.year||"—"}학년도</span></div>
+     <div>${k.cut70!=null?ruler(my,k.cut50,k.cut70):`<p class="small muted" style="padding-top:12px">등급 컷 미공개 · 실기/면접 중심</p>`}
+      <div class="track-row-foot">${c?`<span class="chip c-${c}">${c}</span>`:""}<span class="num muted">50% ${f2(k.cut50)} · 70% ${f2(k.cut70)}</span><span class="muted">경쟁률 ${k.compete??"—"} : 1 · 모집 ${k.quota??"—"}명</span><button class="del" data-del-track="${ti}-${ki}" aria-label="전형 삭제">×</button></div></div></div>`}).join("")}
+   </div>`).join(""):`<p class="muted small">'모집요강 분석' 결과에서 '목표에 추가'를 누르거나 아래에서 직접 입력하세요.</p>`}
+   <details class="add"><summary>목표 전형 직접 입력</summary>
+    <form class="inline" id="f-track"><datalist id="univ-list">${[...new Set(D.targets.map(t=>t.univ))].map(u=>`<option value="${esc(u)}">`).join("")}</datalist>
+     <div class="field"><label for="t-univ">대학명</label><input id="t-univ" required list="univ-list"></div>
+     <div class="field"><label for="t-dept">학과</label><input id="t-dept" required></div>
+     <div class="field"><label for="t-kind">구분</label><select id="t-kind"><option>4년제</option><option>전문대</option></select></div>
+     <div class="field"><label for="t-name">전형명</label><input id="t-name" required placeholder="예: 특성화고교졸업자"></div>
+     <div class="field"><label for="t-type">유형</label><select id="t-type"><option>교과</option><option>학종</option><option>실기</option><option>면접</option></select></div>
+     <div class="field"><label for="t-reflect">반영 과목</label><select id="t-reflect">${Object.entries(REFLECT).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+     <div class="field"><label for="t-c50">50% 컷</label><input id="t-c50" type="number" step="0.01" min="1" max="9"></div>
+     <div class="field"><label for="t-c70">70% 컷</label><input id="t-c70" type="number" step="0.01" min="1" max="9"></div>
+     <div class="field"><label for="t-comp">경쟁률</label><input id="t-comp" type="number" step="0.1" min="0"></div>
+     <div class="field"><label for="t-quota">모집인원</label><input id="t-quota" type="number" min="0"></div>
+     <div class="field"><label for="t-year">입결 학년도</label><input id="t-year" type="number" value="${schoolYearOf(TODAY)+1}"></div>
+     <button class="btn" type="submit">추가</button>
+    </form></details>
+  </section>
+`}`}
+
+function analysisView(a,idx){
+  const r=a.result||{};const tracks=Array.isArray(r.tracks)?r.tracks:[];
+  const list=(h,arr)=>Array.isArray(arr)&&arr.length?`<div><h3 style="margin-bottom:6px">${h}</h3><ul class="bul">${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
+  const added=k=>D.targets.some(t=>t.univ===a.univ&&t.dept===a.dept&&t.tracks.some(x=>x.name===k.name));
+  return`<section class="panel">
+   <div class="panel-head"><div><h2>${esc(a.univ)} ${esc(a.dept)}</h2><p class="small muted">${esc(r.docYear||"")} · ${esc(a.created)} 분석${a.sample?" · 예시 결과":""}</p></div>
+    <button class="btn plain sm" data-del-an="${idx}" data-armed="0">분석 삭제</button></div>
+   ${tracks.length?tracks.map((k,ki)=>{const v=["안정","적정","소신","도전"].includes(k.verdict)?k.verdict:null;return`<div class="an-track">
+     <div class="tcard-head"><div><div class="t" style="font-weight:600">${esc(k.name)}</div><div class="small muted">${esc(k.type||"")}${k.quota!=null?` · 모집 ${esc(k.quota)}명`:""}${k.compete!=null?` · 경쟁률 ${esc(k.compete)} : 1`:""}</div></div>
+      <div class="btnrow" style="gap:6px">${v?`<span class="chip c-${v}">${v}</span>`:`<span class="chip c-neutral">${esc(k.verdict||"판단 불가")}</span>`}${k.eligibleForMe&&k.eligibleForMe!=="가능"?`<span class="chip c-도전">지원 자격 ${esc(k.eligibleForMe)}</span>`:""}</div></div>
+     ${k.cut70!=null&&k.myConverted!=null?ruler(k.myConverted,k.cut50,k.cut70):""}
+     <dl>
+      ${k.myConverted!=null?`<dt>내 환산 등급</dt><dd><b class="num">${f2(k.myConverted)}</b> <span class="small muted">${esc(k.myConvertedNote||"")}</span></dd>`:""}
+      ${k.cut70!=null||k.cut50!=null?`<dt>입결</dt><dd class="num">50% ${f2(k.cut50)} · 70% ${f2(k.cut70)}</dd>`:""}
+      ${k.eligibility?`<dt>지원 자격</dt><dd>${esc(k.eligibility)}</dd>`:""}
+      ${k.method?`<dt>전형 방법</dt><dd>${esc(k.method)}</dd>`:""}
+      ${k.reflectSubjects?`<dt>반영 교과</dt><dd>${esc(k.reflectSubjects)}${k.gradeWeights?` · ${esc(k.gradeWeights)}`:""}</dd>`:""}
+      ${k.minScore?`<dt>수능 최저</dt><dd>${esc(k.minScore)}</dd>`:""}
+      ${Array.isArray(k.reasons)&&k.reasons.length?`<dt>판단 근거</dt><dd><ul class="bul">${k.reasons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></dd>`:""}
+     </dl>
+     <div class="btnrow">${added(k)?`<span class="small muted">목표 전형에 들어 있어요</span>`:`<button class="btn ghost sm" data-add-track="${idx}-${ki}">목표에 추가</button>`}</div>
+    </div>`}).join(""):`<p class="small muted">자료에서 이 학과의 전형을 찾지 못했어요.</p>`}
+   <div class="grid2">${list("나의 강점",r.strengths)}${list("위험 요소",r.risks)}</div>
+   <div class="grid2">${list("지금 할 일",r.actions)}${list("면접에서 강조할 점",r.interviewPoints)}</div>
+   ${list("자료에 없어서 확인이 필요한 것",r.missingInfo)}
+   <p class="note">AI가 자료를 읽고 계산한 결과입니다. 환산 등급과 판정은 추정이며, 지원 전에 입학처 원문과 담임 선생님 상담으로 꼭 확인하세요.</p>
+  </section>`}
+
+/* ---- PDF 읽기 ---- */
+const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+let pdfReady=null;
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("load"));document.head.appendChild(s)})}
+function ensurePdf(){if(!pdfReady)pdfReady=(async()=>{await loadScript(PDFJS+"pdf.min.js");await loadScript(PDFJS+"pdf.worker.min.js");window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";return window.pdfjsLib})();return pdfReady}
+const hangulCount=s=>(s.match(/[가-힣]/g)||[]).length;
+async function addFiles(fileList){
+  for(const file of fileList){
+    const isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name);const isImg=/^image\/(png|jpeg|webp)$/.test(file.type);
+    if(!isPdf&&!isImg){ui.u.error=`${file.name}: PDF나 PNG·JPG 이미지만 올릴 수 있어요.`;continue}
+    const f={name:file.name,kind:isPdf?"pdf":"image",blob:file,status:isPdf?"읽는 중…":"이미지 · Claude가 표를 직접 읽어요",pages:null,range:""};
+    ui.u.files.push(f);show(current);
+    if(isPdf){try{const lib=await ensurePdf();const doc=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;f.doc=doc;const pages=[];
+        for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();pages.push(tc.items.map(it=>it.str+(it.hasEOL?"\n":" ")).join("").replace(/[ \t]+/g," ").trim());
+          if(p%10===0){f.status=`읽는 중… ${p}/${doc.numPages}쪽`;const el=document.querySelectorAll(".file .finfo")[ui.u.files.indexOf(f)];if(el)el.textContent=f.status}}
+        f.pages=pages;const h=hangulCount(pages.join(""));const rel=relevantPages(f).length;
+        f.status=h<100?`${doc.numPages}쪽 · 글자를 거의 읽지 못했어요(스캔본일 수 있음). 쪽 범위를 적으면 그 쪽을 이미지로 보내요.`:`${doc.numPages}쪽 · ${ui.u.dept.trim()?`'${deptKey()}' 관련 ${rel}쪽 찾음`:"관심 학과를 적으면 관련 쪽만 골라 보내요"}`}
+      catch(e){f.status="PDF를 열지 못했어요. 암호가 걸려 있거나 손상된 파일일 수 있어요.";f.bad=true}
+      show(current)}
+  }}
+const deptKey=()=>ui.u.dept.trim().replace(/\s/g,"").replace(/(학과|학부|전공|과)$/,"");
+function parseRange(s,max){const out=new Set();(s||"").split(/[,\s]+/).forEach(p=>{const m=p.match(/^(\d+)(?:-(\d+))?$/);if(!m)return;let a=+m[1],b=+(m[2]||m[1]);if(a>b)[a,b]=[b,a];for(let i=Math.max(1,a);i<=Math.min(max,b);i++)out.add(i)});return[...out].sort((a,b)=>a-b)}
+function relevantPages(f){
+  if(!f.pages)return[];const n=f.pages.length;if(f.range)return parseRange(f.range,n);
+  const k=deptKey();const hit=new Set();
+  if(k)f.pages.forEach((t,i)=>{if(t.replace(/\s/g,"").includes(k)){hit.add(i+1);if(i+2<=n)hit.add(i+2)}});
+  f.pages.forEach((t,i)=>{if(/특성화고/.test(t)&&/(지원\s*자격|전형\s*방법|반영)/.test(t))hit.add(i+1)});
+  return[...hit].sort((a,b)=>a-b)}
+function buildDoc(budget){
+  let text="";const notes=[];const imgPages=[];
+  for(const f of ui.u.files){if(f.kind!=="pdf"||!f.pages)continue;
+    let pages=relevantPages(f);if(!pages.length){pages=f.pages.map((_,i)=>i+1);notes.push(`${f.name}: 관심 학과가 나오는 쪽을 찾지 못해 앞쪽부터 보냈어요.`)}
+    let part="";for(const p of pages){const t=f.pages[p-1];if(text.length+part.length+t.length>budget){notes.push(`${f.name}: 분량이 많아 일부 쪽만 보냈어요. 쪽 범위를 좁혀 주세요.`);break}part+=`\n[${f.name} ${p}쪽]\n${t}\n`}
+    if(hangulCount(part)<100&&f.range)imgPages.push(...parseRange(f.range,f.pages.length).map(p=>({f,p})));
+    text+=part}
+  if(ui.u.paste.trim())text+=`\n[붙여 넣은 표]\n${ui.u.paste.trim().slice(0,Math.max(0,budget-text.length))}\n`;
+  return{text,notes,imgPages}}
+
+function myDataBlock(){
+  const s=D.student;const g=D.grades.map(r=>`${r.sem} | ${r.subject} | ${r.area} | ${r.units}단위 | ${r.grade??"등급없음"}`).join("\n");
+  const acts=D.records.filter(r=>r.type!=="메모").map(r=>`${r.sem||""} ${r.type}: ${heading(r)}${r.related?" (전공 연계)":""}`).join("\n");
+  return`[학생] ${s.school||""} ${s.dept||""} ${s.grade||""}학년 · 희망 진로: ${s.dream||"미정"} · 학교 유형: 특성화고(학과명으로 판단)
+[교과 성적] 학기 | 과목 | 영역(전문=전문교과) | 단위수 | 석차등급(각 과목의 scale 기준; 없으면 9등급제)
+${g||"(없음)"}
+[참고 계산값] 전 과목 ${f2(myGrade("all"))} · 국영수+전문 ${f2(myGrade("core"))} · 전문교과 ${f2(myGrade("major"))} (단위수 가중 평균)
+[활동 기록]
+${acts||"(없음)"}`}
+function analysisPrompt(docText,forChat){
+  const U=ui.u;
+  return`너는 특성화고 학생의 대입을 돕는 진학 상담 교사야. 아래 [대학 자료]는 ${U.univ} 입학처의 수시 모집요강이나 입시결과에서 가져온 내용이고, [내 데이터]는 학생의 성적과 활동이야. 관심 학과는 '${U.dept||"전체"}'(${U.kind})야.
+
+규칙
+- 입결, 모집인원, 경쟁률, 반영 방법은 [대학 자료]에 있는 값만 써. 없으면 null로 두고 missingInfo에 적어. 절대 지어내지 마.
+- myConverted는 자료에 적힌 반영 교과와 학년별 비율이 있으면 그 방식으로 [내 데이터]의 성적을 다시 계산해. 방식을 알 수 없으면 가장 가까운 기준으로 계산하고 myConvertedNote에 '추정'과 계산 방법을 적어.
+- reflectKey는 반영 교과가 전 과목이면 "all", 국어·영어·수학+전문교과면 "core", 전문교과만이면 "major", 그 밖이면 "custom".
+- verdict는 myConverted와 70% 컷을 비교해 안정/적정/소신/도전 중 하나로, 컷이 없거나 정성평가 위주면 "판단 불가".
+- eligibleForMe는 특성화고 학생 기준으로 "가능", "불가", "확인 필요" 중 하나.
+- 관심 학과가 자료에 없으면 tracks는 빈 배열로 두고 missingInfo에 그렇게 적어.
+${forChat?"- 아래 JSON 형식으로 답한 뒤, 그 아래에 학생이 읽기 쉬운 말로 요약도 덧붙여 줘.":"- 아래 형식의 JSON 하나로만 답해."}
+
+{"docYear":"자료의 학년도와 종류","tracks":[{"name":"전형명","type":"교과|학종|실기|면접|기타","quota":0,"eligibility":"지원 자격 요약","eligibleForMe":"가능","method":"전형 방법과 비율","reflectSubjects":"반영 교과","reflectKey":"core","gradeWeights":"학년별 비율 또는 null","minScore":"수능 최저 또는 null","cut50":0,"cut70":0,"compete":0,"myConverted":0,"myConvertedNote":"","verdict":"적정","reasons":["근거"]}],"strengths":[""],"risks":[""],"actions":["지금 할 일"],"interviewPoints":[""],"missingInfo":[""]}
+
+[내 데이터]
+${myDataBlock()}
+
+[대학 자료]
+${docText||"(첨부한 파일을 참고해)"}`}
+
+async function renderPageImage(f,p){const pg=await f.doc.getPage(p);const vp=pg.getViewport({scale:1.6});const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
+  await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;return await new Promise(r=>c.toBlob(r,"image/jpeg",0.85))}
+
+const SAMPLE_ERR={not_granted:"Claude 사용을 허용하지 않아 분석하지 못했어요. '채팅용 요청문 복사'로 채팅에서 분석할 수 있어요.",rate_limited:"Claude 사용 한도에 걸렸어요. 잠시 뒤에 다시 하거나 쪽 범위를 줄여 주세요.",prompt_too_large:"자료가 너무 길어요. 분석할 쪽 범위를 좁혀 주세요.",invalid_json:"결과를 정리하지 못했어요. 한 번 더 눌러 주세요.",cancelled:"분석을 멈췄어요.",images_unavailable:"이 화면에서는 이미지를 보낼 수 없어요. PDF나 붙여 넣기를 써 주세요.",sampling_disabled:"지금은 이 계정에서 Claude를 쓸 수 없어요."};
+async function runAnalysis(){
+  const U=ui.u;if(!CAP.sample||U.busy)return;
+  U.error="";U.busy=true;U.progress="자료에서 관심 학과 부분을 고르는 중…";U.ctl=new AbortController();show(current);
+  try{
+    const {text,notes,imgPages}=buildDoc(60000);
+    const images=[];const maxImg=CAP.limits?.images?.maxCount||0;
+    if(maxImg){for(const f of U.files.filter(f=>f.kind==="image")){if(images.length<maxImg)images.push(f.blob)}
+      for(const {f,p} of imgPages){if(images.length>=maxImg)break;images.push(await renderPageImage(f,p))}}
+    else if(U.files.some(f=>f.kind==="image")){notes.push("이미지 파일은 이 화면에서 보낼 수 없어 빼고 분석했어요.")}
+    if(!text.trim()&&!images.length)throw{code:"empty"};
+    setProg("Claude가 자료를 읽고 있어요. 1~2분 걸릴 수 있어요.");
+    const opts={signal:U.ctl.signal,modelTier:"default",onText:({text})=>setProg(`결과를 정리하는 중… ${text.length.toLocaleString()}자`)};
+    if(images.length)opts.images=images;
+    const result=await CAP.sample.json(analysisPrompt(text,false),opts);
+    if(!result||typeof result!=="object")throw{code:"invalid_json"};
+    D.analyses.push({id:Date.now().toString(36),created:TODAY_ISO,univ:U.univ.trim(),dept:U.dept.trim(),kind:U.kind,files:U.files.map(f=>f.name),result});
+    U.showIdx=D.analyses.length-1;U.error=notes.join(" ");commit();
+  }catch(e){U.error=e?.code==="empty"?"보낼 자료가 없어요. 글자를 읽지 못한 PDF라면 쪽 범위를 적거나 캡처 이미지를 올려 주세요.":(SAMPLE_ERR[e?.code]||"분석 중 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요.")}
+  finally{U.busy=false;U.ctl=null;show(current)}}
+function setProg(t){ui.u.progress=t;const el=document.getElementById("u-progress");if(el)el.textContent=t}
+
+function fullPrompt(){
+  return`너는 특성화고 학생의 대입을 돕는 진학 상담 교사야. 아래는 내 3년간의 성적, 활동 기록, 목표 대학 정보야.
+
+1. 목표 전형별로 안정/적정/소신/도전을 판정하고 근거를 표로 보여 줘.
+2. 수시 6회 지원 조합을 추천하고, 전문대는 따로 추천해 줘.
+3. 학생부종합·면접에서 강조할 경험 3가지와 예상 면접 질문 5개를 뽑아 줘.
+4. 기록 중 내용이 부족해서 보충하면 좋을 것을 알려 줘.
+5. 남은 기간에 할 일을 우선순위대로 정리해 줘.
+추정이 들어간 수치는 '추정'이라고 표시하고, 자료에 없는 입결은 지어내지 마.
+
+${myDataBlock()}
+
+[목표 전형]
+${allTracks().map(x=>`${x.t.univ} ${x.t.dept}(${x.t.kind}) · ${x.k.name} · ${x.k.type} · 반영 ${REFLECT[x.k.reflect]||""} · 50% ${f2(x.k.cut50)} / 70% ${f2(x.k.cut70)} · 경쟁률 ${x.k.compete??"—"} · 내 등급 ${f2(x.my)}`).join("\n")||"(없음)"}
+
+[활동 상세]
+${D.records.filter(r=>r.type!=="메모").map(r=>`- ${r.sem||""} ${r.type} · ${heading(r)}: ${brief(r)}`).join("\n")}`}
+
+/* ================= 데이터 ================= */
+function dataView(){
+  const s=D.student;const has=t=>D.records.some(r=>r.type===t);
+  const item=(ok,h,w)=>`<li><span class="box ${ok?"ok":""}"></span><div><b>${h}</b><div class="where">${w}</div></div></li>`;
+  return`${pageHead("내 정보 · 백업","학생 정보를 고치고 기록을 저장하거나 불러옵니다.")}<div class="grid2">
+   <section class="panel"><h2>학생 정보</h2>
+    <form class="inline" id="f-student" style="grid-template-columns:1fr 1fr">
+     <div class="field"><label for="s-name">이름</label><input id="s-name" value="${esc(s.name)}"></div>
+     <div class="field"><label for="s-entry">입학 연도</label><input id="s-entry" type="number" value="${esc(s.entryYear)}"></div>
+     <div class="field"><label for="s-school">학교</label><input id="s-school" value="${esc(s.school)}"></div>
+     <div class="field"><label for="s-dept">학과</label><input id="s-dept" value="${esc(s.dept)}"></div>
+     <div class="field"><label for="s-scale">내신 분석 체계</label><select id="s-scale"><option value="9" ${activeGradeScale()===9?"selected":""}>9등급제</option><option value="5" ${activeGradeScale()===5?"selected":""}>5등급제</option></select></div>
+     <div class="field"><label for="s-grade">학년</label><input id="s-grade" type="number" min="1" max="3" value="${esc(s.grade)}"></div>
+     <div class="field"><label for="s-dream">현재 희망 진로</label><input id="s-dream" value="${esc(s.dream)}"></div>
+     ${[1,2,3].map(y=>`<div class="field"><label for="s-d${y}">${y}학년 희망</label><input id="s-d${y}" value="${esc((s.dreamHistory||[]).find(h=>h.y==y)?.v||"")}"></div>`).join("")}
+     <div class="btnrow" style="align-self:end"><button class="btn" type="submit">저장</button></div>
+    </form><span class="toast" role="status">${esc(ui.flash)}</span>
+    <p class="note">입학 연도를 넣으면 기록 날짜로 학기가 자동 계산됩니다.</p>
+   </section>
+   <section class="panel"><h2>자료 준비 현황</h2>
+    <ul class="checklist">
+     ${item(D.grades.length>0,"학기별 교과 성적","나이스 학생부 '교과학습발달상황' — 과목, 단위수, 석차등급")}
+     ${item(has("수행평가"),"수행평가","수업이 끝난 날 바로 기록 — 과정, 결과물, 배운 점")}
+     ${item(has("독서"),"독서","읽을 때마다 — 계기, 인상 깊은 내용, 이어진 활동")}
+     ${item(has("자율")&&has("진로")&&has("동아리"),"창체: 자율 · 진로 · 동아리","활동한 날 바로 — 역할, 한 일, 진로 생각의 변화")}
+     ${item(has("자격증·수상"),"자격증 · 수상","취득하거나 받은 날")}
+     ${item(D.analyses.length>0,"관심 대학 자료","입학처 수시 모집요강 PDF, 전년도 입시결과, 어디가(adiga.kr) 표")}
+    </ul></section>
+  </div>
+  <section class="panel"><h2>PDF로 저장</h2>
+   <p class="small">성적과 활동 기록을 A4 문서로 정리합니다. 선생님께 제출하거나 상담 때 보여 줄 때 쓰세요. PDF는 다시 불러올 수 없으니, 기록을 옮길 때는 아래 백업을 이용하세요.</p>
+   <div class="btnrow"><button class="btn" type="button" data-pdf>PDF로 저장</button></div>
+  </section>
+  <section class="panel"><div class="panel-head"><h2>백업과 기기 옮기기</h2><span class="label" id="backup-last">${backupInfo()}</span></div>
+   <p class="small">기록은 이 기기의 브라우저에만 저장되고, 학교나 선생님에게 자동으로 전송되지 않습니다. 백업 파일을 저장해 <b>본인의 개인 구글 드라이브</b>에 올려 두면 기기를 바꿔도 불러와서 이어 쓸 수 있어요.</p>
+   <div class="btnrow">
+    <button class="btn" id="backup">백업 파일 저장 (JSON)</button>
+    <label class="btn plain" for="file-in" style="cursor:pointer">백업 파일 불러오기</label><input type="file" id="file-in" accept=".json,application/json" hidden>
+    <button class="btn plain" id="backup-clear" data-armed="0">저장하고 이 기기에서 지우기</button>
+   </div>
+   <span class="toast" id="backup-toast" role="status"></span>
+   <p class="note">공용 PC에서는 다 쓰고 나서 '저장하고 이 기기에서 지우기'를 누르세요. 백업 파일에는 성적과 활동 기록이 들어 있으니 학교 공용 드라이브나 단체방에는 올리지 마세요.</p>
+  </section>
+  <section class="panel"><div class="panel-head"><h2>학생부 한꺼번에 불러오기</h2><span class="label">JSON</span></div>
+   <p class="small">이미 쌓인 학생부가 있으면 한 칸씩 옮기지 않아도 됩니다. 학생부 PDF를 Claude 채팅에 올리고 '변환 요청문'을 함께 보낸 뒤, 돌려받은 내용을 여기에 붙여 넣으세요. 지금 기록에 더해집니다.</p>
+   <div class="btnrow"><button class="btn ghost" id="copy-convert">변환 요청문 복사</button></div>
+   <textarea class="mono" id="json-box" spellcheck="false" placeholder='{"grades":[...],"records":[...]}' aria-label="불러올 JSON"></textarea>
+   <div class="btnrow"><button class="btn" id="merge-json">내 기록에 더하기</button><span class="toast" id="json-toast" role="status"></span></div>
+  </section>
+  <section class="panel"><h2>처음부터</h2>
+   <div class="btnrow"><button class="btn plain" id="reset-sample" data-armed="0">샘플 데이터 보기</button><button class="btn plain" id="reset-empty" data-armed="0">빈 포트폴리오로 시작</button></div>
+   <p class="note">두 버튼 모두 두 번 눌러야 실행되고, 지금 기록은 지워집니다. 먼저 백업하세요.</p>
+  </section>`}
+const CONVERT_PROMPT=`첨부한 학교생활기록부를 읽고 아래 형식의 JSON 하나로만 답해 줘. 설명 문장은 쓰지 마. 학생부에 적힌 내용만 쓰고 없는 내용은 빈 문자열로 둬.
+- grades: sem은 "1-1" 형식, area는 국어/영어/수학/사회/과학/한국사/전문/기타 중 하나(전문교과는 "전문"), units는 단위수, grade는 석차등급 숫자(성취도만 있으면 null).
+- records: type은 수행평가/독서/자율/진로/동아리/자격증·수상 중 하나. 공통 필드 sem, title, related(희망 진로 관련이면 true).
+  수행평가(세부능력 및 특기사항에서): subject, process, result, learned
+  독서: author, content
+  자율·진로·동아리(창의적 체험활동에서): process, learned, 동아리는 club과 role도
+  자격증·수상: kind, org
+- student: name, school, dept, grade, dream, dreamHistory([{"y":1,"v":"…"}])
+
+{"student":{"name":"","school":"","dept":"","grade":3,"dream":"","dreamHistory":[]},"grades":[{"sem":"1-1","subject":"","area":"국어","units":4,"grade":3}],"records":[{"type":"독서","sem":"1-1","title":"","author":"","content":"","related":true}]}`;
+
+/* ================= 복사 ================= */
+async function copyText(text,toastId,boxId){
+  const t=document.getElementById(toastId);const box=boxId&&document.getElementById(boxId);
+  try{await navigator.clipboard.writeText(text);if(t)t.textContent="복사했습니다. Claude 채팅에 붙여 넣으세요."}
+  catch(e){if(box){box.hidden=false;box.value=text;box.focus();box.select();if(t)t.textContent="자동 복사가 막혀 있어요. 선택된 글을 직접 복사하세요."}else if(t)t.textContent="복사하지 못했습니다."}}
+
+/* ================= PDF 저장 (브라우저 인쇄 기능 이용) ================= */
+const PDF_PARTS=[["sum","상담용 한눈에 보기","1쪽 · 성적 흐름, 3년 활동표, 상담 포인트, 메모 칸"],["grades","성적과 목표 대학","학년별 과목 성적, 전형별 입결 비교"],["recs","활동 기록","수행평가 · 독서 · 창체 · 자격증"],["memo","한 줄 메모","날짜별 메모"]];
+const pdfOpts={sum:true,grades:true,recs:true,memo:false};
+function talkPoints(){ /* 상담에서 물어볼 점: 기록에서 확인되는 사실만 */
+  const out=insights().filter(i=>i.c==="warn").map(i=>i.h);
+  const h=(D.student.dreamHistory||[]).filter(x=>x.v);const ch=h.filter((x,i)=>i&&x.v!==h[i-1].v).at(-1);
+  if(ch)out.push(`${ch.y}학년 때 진로 희망이 '${h[h.indexOf(ch)-1].v}'에서 '${ch.v}'(으)로 바뀐 계기`);
+  const lt=latestGradeSem();if(lt){const low=D.grades.filter(g=>g.sem===lt&&g.grade>=(activeGradeScale()===5?4:5)).map(g=>g.subject);if(low.length)out.push(`${lt} 등급이 낮은 과목: ${low.slice(0,3).join(", ")}`)}
+  return out.slice(0,6)}
+function buildPrint(){
+  const s=D.student,o=pdfOpts;let out="";
+  const who=[s.school,s.dept,s.grade?s.grade+"학년":""].filter(Boolean).join(" · ");
+  const types=Object.keys(TYPES).filter(t=>t!=="메모");
+  const title=(h,p)=>`<div class="p-title"><h2>${h}</h2><span>${esc(s.name||"이름 미입력")} · ${p}</span></div>`;
+  if(o.sum){
+    const ser=semSeries("all"),d=ser.length>=2?ser[0].v-ser.at(-1).v:null,sc=activeGradeScale();
+    const areas=AREAS.map(a=>({a,v:wavg(D.grades.filter(r=>r.area===a))})).filter(x=>x.v!=null);
+    const good=insights().filter(i=>i.c==="good").map(i=>i.h),ask=talkPoints();
+    const cert=recs(["자격증·수상"]).length;if(cert)good.push(`자격증·수상 ${cert}건`);
+    const hist=(s.dreamHistory||[]).filter(h=>h.v);
+    const cell=(t,m)=>{const r=recs([t]).filter(x=>x.r.sem===m).sort(byDate);return r.slice(0,2).map((x,i)=>`<div${r.length>1?' class="one"':""}><span>${esc(x.r.title||"")}</span>${i&&r.length>2?`<em>외 ${r.length-2}건</em>`:""}</div>`).join("")};
+    out+=`<section class="p-page p-sheet">
+     <header class="p-head"><div><div class="small muted">진로 상담 자료${D.meta?.sample?" (예시 학생)":""} · ${TODAY_ISO}</div><h1>${esc(s.name||"이름 미입력")}<small>${esc(who)}</small></h1></div>${s.dream?`<div class="goal">희망 진로<b>${esc(s.dream)}</b></div>`:""}</header>
+     <div class="p-nums"><div><span>전 과목 평균</span><b>${f2(myGrade("all"))}</b></div><div><span>국·영·수 + 전문</span><b>${f2(myGrade("core"))}</b></div><div><span>전문교과</span><b>${f2(myGrade("major"))}</b></div><div><span>1학년 → 최근</span><b>${d==null?"—":(d>0?"▲ ":d<0?"▼ ":"")+Math.abs(d).toFixed(2)}</b></div></div>
+     <div class="p-two"><div><h3 class="p-h">학기별 등급 추이</h3>${trendChart(350,150)}</div>
+      <div><h3 class="p-h">교과 영역별 평균<small>막대가 길수록 좋은 등급</small></h3>${areas.length?`<div class="p-bars">${areas.map(x=>`<span>${x.a}</span><i><u style="width:${Math.max(4,(sc-x.v)/(sc-1)*100)}%"></u></i><b>${f2(x.v)}</b>`).join("")}</div>`:'<p class="small muted">입력된 성적이 없습니다.</p>'}</div></div>
+     <div><h3 class="p-h">3년 활동 한눈에</h3><table class="p-map"><thead><tr><th style="width:58px"></th>${SEMS.map(m=>`<th>${m.replace("-","학년 ")}학기</th>`).join("")}</tr></thead><tbody>${types.map(t=>`<tr class="ty-${TYPES[t].tok}"><th>${t.replace("·","· ")}</th>${SEMS.map(m=>`<td>${cell(t,m)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+     <div class="p-two"><div class="p-box good"><h3 class="p-h">강점</h3>${good.length?`<ul>${good.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"기록이 더 쌓이면 표시됩니다."}</div>
+      <div class="p-box ask"><h3 class="p-h">상담에서 이야기해 볼 점</h3>${ask.length?`<ul>${ask.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"특별히 표시할 점이 없습니다."}</div></div>
+     ${hist.length?`<div class="p-path"><b>진로 희망 변화</b>${hist.map((h,i)=>`${i?"<span>→</span>":""}<span>${esc(h.y)}학년</span>${esc(h.v)}`).join(" ")}</div>`:""}
+     <div class="p-note"><h3 class="p-h">상담 메모</h3><div class="p-lines"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>`}
+  if(o.grades){const tr=allTracks();
+    const yr=[1,2,3].map(y=>`<div><h3>${y}학년</h3>${[1,2].map(t=>{const m=y+"-"+t,r=D.grades.filter(x=>x.sem===m);return`<div class="sem"><p><span>${t}학기</span><span>${r.length?"평균 "+f2(wavg(r)):""}</span></p>${r.length?`<table class="p-tb"><tbody>${r.map(x=>`<tr><td>${esc(x.subject)}${x.kind&&x.kind!=="학기 성적"?` (${esc(x.kind)})`:""}<span>${esc(x.units)}단위</span></td><td class="n"><b>${esc(x.grade||x.achievement||(x.score!=null?x.score+"점":"—"))}</b></td></tr>`).join("")}</tbody></table>`:'<div style="font-size:8.8pt;padding:4px;color:var(--muted)">입력된 성적 없음</div>'}</div>`}).join("")}</div>`).join("");
+    out+=`<section class="p-page">${title("성적과 목표 대학",`석차등급 · ${activeGradeScale()}등급제`)}<div class="p-years">${yr}</div>
+     ${tr.length?`<div style="break-inside:avoid;margin-top:8px"><h3 class="p-h">목표 대학<small>등급 컷만 비교한 참고용 판정</small></h3><table class="p-tb"><thead><tr><th>대학 · 학과</th><th>전형</th><th class="n">내 등급</th><th class="n">50% 컷</th><th class="n">70% 컷</th><th style="padding-left:16px!important">판정</th></tr></thead><tbody>${tr.map(x=>`<tr><td>${esc(x.t.univ)} ${esc(x.t.dept)}</td><td>${esc(x.k.name)}</td><td class="n">${f2(x.my)}</td><td class="n">${f2(x.k.cut50)}</td><td class="n">${f2(x.k.cut70)}</td><td style="padding-left:16px!important">${x.cls?`<span class="chip c-${x.cls}">${x.cls}</span>`:'<span class="muted">컷 없음</span>'}</td></tr>`).join("")}</tbody></table></div>`:""}</section>`}
+  if(o.recs){const used=types.filter(t=>recs([t]).length);
+    if(used.length)out+=`<section class="p-page">${title("활동 기록","최근 기록부터")}${used.map(t=>{const T=TYPES[t],list=recs([t]).sort(byDate);return`<div class="p-type ty-${T.tok}"><h3>${t}<small>${list.length}건</small></h3>${list.map(({r})=>{const fs=[...T.did,...T.reflect].filter(f=>(r[f.k]||"").trim()),miss=T.core.filter(k=>!(r[k]||"").trim()),chip=T.chip?.(r);
+      return`<div class="p-rec"><div class="when"><b>${esc((r.sem||"").replace("-","학년 "))}${r.sem?"학기":""}</b>${esc(r.date||"")}${chip?`<br>평가 ${esc(chip)}`:""}</div><div><div class="t">${esc(r.title||"")}<small>${esc([T.sub(r),t==="수행평가"?r.role:""].filter(Boolean).join(" · "))}</small></div>${fs.length?`<dl>${fs.map(f=>`<dt>${f.l}</dt><dd>${esc(r[f.k].trim())}</dd>`).join("")}</dl>`:""}${miss.length?`<div class="gap">아직 안 적은 항목: ${miss.map(k=>fieldLabel(t,k)).join(", ")}</div>`:""}</div></div>`}).join("")}</div>`}).join("")}</section>`}
+  if(o.memo){const ms=recs(["메모"]).sort(byDate);if(ms.length)out+=`<section class="p-page">${title("한 줄 메모",`${ms.length}건`)}<table class="p-tb"><tbody>${ms.map(({r})=>`<tr><td style="width:90px">${esc(r.date)}</td><td>${esc(r.title)}</td></tr>`).join("")}</tbody></table></section>`}
+  document.getElementById("print-root").innerHTML=out||"<p>담을 기록이 없습니다.</p>";
+}
+const PAGE_TITLE=document.title;
+window.addEventListener("beforeprint",()=>{buildPrint();document.title=`${(D.student.name||"내").replace(/[\\/:*?"<>|]/g,"")}_진로포트폴리오_${TODAY_ISO}`});
+window.addEventListener("afterprint",()=>{document.title=PAGE_TITLE});
+function openPdf(){const d=document.getElementById("pdf-dialog");
+  d.innerHTML=`<form method="dialog"><div><h2 id="pdf-title">PDF로 저장</h2><p class="small muted">PDF에 담을 내용을 고르세요.</p></div>
+   <div class="btnrow"><button class="btn ghost sm" type="button" data-preset="one">상담용 1쪽만</button><button class="btn ghost sm" type="button" data-preset="all">전체 자료</button></div>
+   <div class="opts">${PDF_PARTS.map(([k,l,h])=>`<label><input type="checkbox" data-part="${k}" ${pdfOpts[k]?"checked":""}><span>${l}<br><span class="small muted">${h}</span></span></label>`).join("")}</div>
+   <p class="small">다음에 뜨는 인쇄 창에서 프린터(대상)를 <b>PDF로 저장</b>으로 고르고 저장을 누르세요.</p>
+   ${D.meta?.sample?'<p class="small" style="color:var(--fit)">지금은 샘플 데이터라서 가상 학생의 기록이 저장됩니다.</p>':""}
+   <div class="btnrow" style="justify-content:flex-end"><button class="btn plain" value="cancel">취소</button><button class="btn" type="button" id="pdf-go">PDF 만들기</button></div></form>`;
+  const go=document.getElementById("pdf-go");
+  d.querySelectorAll("[data-part]").forEach(c=>c.onchange=()=>{pdfOpts[c.dataset.part]=c.checked;go.disabled=!Object.values(pdfOpts).some(Boolean)});go.disabled=!Object.values(pdfOpts).some(Boolean);
+  d.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{d.querySelectorAll("[data-part]").forEach(c=>{const k=c.dataset.part;c.checked=pdfOpts[k]=k==="sum"||(b.dataset.preset==="all"&&k!=="memo")});go.disabled=false});
+  go.onclick=()=>{d.close();stashDraft();buildPrint();setTimeout(()=>window.print(),50)};
+  d.showModal()}
+document.addEventListener("click",e=>{if(e.target.closest("[data-pdf]"))openPdf()});
+
+/* ================= 화면 전환 ================= */
+const VIEWS={today,summary,grades,tasks:()=>recordView("tasks"),reading:()=>recordView("reading"),creative:()=>recordView("creative"),univ,data:dataView};
+let current="today";
+function stashDraft(){const f=document.getElementById("f-rec");if(!f||f.dataset.mode!=="new")return;const type=f.dataset.type;const T=TYPES[type];const o={};
+  [...T.basic,...T.did,...T.reflect].forEach(x=>{const el=document.getElementById("r-"+x.k);if(el&&el.value.trim())o[x.k]=el.value});
+  if(Object.keys(o).length)ui.drafts[type]={...o,sem:document.getElementById("r-sem").value,date:document.getElementById("r-date").value,related:document.getElementById("r-rel").checked};else delete ui.drafts[type];saveDrafts()}
+function show(tab){if(!VIEWS[tab])tab="today";stashDraft();current=tab;
+  if(TAB_TYPES[tab])ui.lastRec=tab;const navTab=TAB_TYPES[tab]?"tasks":tab;
+  document.querySelectorAll(".tab").forEach(b=>b.dataset.tab===navTab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  header();document.getElementById("view").innerHTML=`<div class="stack">${VIEWS[tab]()}</div>`;ui.flash="";bind()}
+function go(tab,opts={}){stashDraft();Object.assign(ui,opts);if(tab!==current)scrollTo(0,0);if(location.hash.slice(1)===tab)show(tab);else location.hash=tab}
+function focusForm(){setTimeout(()=>{const p=document.getElementById("rec-form-panel");if(!p)return;p.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});p.querySelector("#f-rec input[required]")?.focus({preventScroll:true})},60)}
+function commit(msg){D.meta=D.meta||{};D.meta.sinceBackup=(D.meta.sinceBackup||0)+1;if(!D.meta.sample&&!ui.persisted){ui.persisted=true;try{navigator.storage?.persist?.()}catch(e){}}D.meta.updated=TODAY_ISO;save();if(msg)ui.flash=msg;show(current)}
+const num=id=>{const v=document.getElementById(id)?.value;return v===""||v==null?null:+v};
+const val=id=>(document.getElementById(id)?.value||"").trim();
+function twoStep(b,label,fn){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.dataset.orig=b.textContent;b.textContent=label;b.style.color="var(--risk)";b.style.borderColor="var(--risk)";return}fn()}
+const on=(id,ev,fn)=>{const el=document.getElementById(id);if(el)el[ev]=fn};
+const each=(sel,fn)=>document.querySelectorAll(sel).forEach(fn);
+
+function bind(){
+  bindPhoto();
+  each("[data-go]",b=>b.onclick=()=>go(b.dataset.go));
+  each("[data-new]",b=>b.onclick=()=>{const t=b.dataset.new;const tab=TYPES[t].tab;if(tab==="creative")ui.seg.creative=t;go(tab,{editIdx:null,prefill:null,formOpen:true});focusForm()});
+  each("[data-grade-add]",b=>b.onclick=()=>{const v=b.dataset.gradeAdd||null;go("grades",{gradeAdd:v});if(v==="manual")setTimeout(()=>document.getElementById("g-sub")?.focus(),60)});
+  on("recent-more","onclick",()=>{ui.allRecent=!ui.allRecent;show(current)});
+  each("[data-uv]",b=>b.onclick=()=>{ui.uv=b.dataset.uv;show(current)});
+  each("details[data-card]",d=>d.ontoggle=()=>{const r=D.records[+d.dataset.card];if(r)ui.openCards[d.open?"add":"delete"](r)});
+  on("rec-open","onclick",()=>{ui.formOpen=true;show(current);focusForm()});
+  on("r-close","onclick",()=>{stashDraft();ui.formOpen=false;show(current)});
+  each("[data-edit]",b=>b.onclick=()=>{const i=+b.dataset.edit;const r=D.records[i];const tab=TYPES[r.type].tab;if(tab==="creative")ui.seg.creative=r.type;
+    go(tab,{editIdx:i,prefill:null});focusForm()});
+  /* 오늘 */
+  on("f-memo","onsubmit",e=>{e.preventDefault();const v=val("memo-in");if(!v)return;D.records.push({type:"메모",date:TODAY_ISO,sem:curSem(),title:v,related:false});commit("기록했어요.");document.getElementById("memo-in")?.focus()});
+  each("[data-del-memo]",b=>b.onclick=()=>{const i=+b.dataset.delMemo,x=D.records[i];removeWithUndo("메모를",()=>D.records.splice(i,1),()=>putRecord(i,x))});
+  each("[data-convert]",s=>s.onchange=()=>{if(!s.value)return;const i=+s.dataset.convert;const m=D.records[i];const t=s.value;const tab=TYPES[t].tab;if(tab==="creative")ui.seg.creative=t;
+    go(tab,{editIdx:null,convertFrom:i,prefill:{type:t,date:m.date,sem:m.sem,title:t==="동아리"||t==="독서"?"":m.title,process:m.title,content:m.title}})});
+  /* 성적 */
+  on("f-grade","onsubmit",e=>{e.preventDefault();D.grades.push({sem:val("g-sem"),subject:val("g-sub"),area:val("g-area"),units:num("g-units")||1,grade:num("g-grade"),scale:activeGradeScale(),kind:"학기 성적"});commit(`${val("g-sub")} 추가했어요.`)});
+  each("[data-del-grade]",b=>b.onclick=()=>{const i=+b.dataset.delGrade,x=D.grades[i];removeWithUndo(`'${x.subject}' 성적을`,()=>D.grades.splice(i,1),()=>D.grades.splice(i,0,x))});
+  /* 기록 */
+  each("[data-seg]",b=>b.onclick=()=>{const t=b.dataset.seg;const tab=TYPES[t].tab;stashDraft();const f=document.getElementById("f-rec");if(f)f.dataset.mode="done";if(tab==="creative")ui.seg.creative=t;go(tab,{editIdx:null,prefill:null,convertFrom:null,formOpen:false,f:{sem:"전체",sub:"전체"}})});
+  on("f-sem","onchange",e=>{ui.f.sem=e.target.value;show(current)});
+  on("f-sub","onchange",e=>{ui.f.sub=e.target.value;show(current)});
+  on("f-rec","onsubmit",e=>{e.preventDefault();const f=e.target;const type=f.dataset.type;const T=TYPES[type];
+    const rec={type,sem:val("r-sem"),date:val("r-date"),related:document.getElementById("r-rel").checked};
+    [...T.basic,...T.did,...T.reflect].forEach(x=>rec[x.k]=val("r-"+x.k));
+    const editing=ui.editIdx!=null;if(editing)D.records[ui.editIdx]={...D.records[ui.editIdx],...rec};else D.records.push(rec);
+    if(ui.convertFrom!=null&&D.records[ui.convertFrom]?.type==="메모")D.records.splice(ui.convertFrom,1);
+    f.dataset.mode="done";delete ui.drafts[type];saveDrafts();ui.editIdx=null;ui.prefill=null;ui.convertFrom=null;ui.formOpen=false;
+    commit(editing?"고친 내용을 저장했어요.":`'${heading(rec)}' 기록을 저장했어요.`)});
+  on("r-cancel","onclick",()=>{ui.formOpen=false;ui.editIdx=null;ui.prefill=null;ui.convertFrom=null;show(current)});
+  on("r-clear","onclick",()=>{const t=document.getElementById("f-rec").dataset.type;delete ui.drafts[t];saveDrafts();document.getElementById("f-rec").reset();show(current)});
+  each("[data-del]",b=>b.onclick=()=>twoStep(b,"정말 삭제",()=>{const i=+b.dataset.del,x=D.records[i];removeWithUndo(`'${heading(x)}' 기록을`,()=>{D.records.splice(i,1);ui.aiOut={};if(ui.editIdx===i)ui.editIdx=null;else if(ui.editIdx>i)ui.editIdx--},()=>putRecord(i,x))}));
+  each("[data-ai]",b=>b.onclick=async()=>{const i=+b.dataset.ai;const p=interviewPrompt(D.records[i]);
+    if(!CAP.sample)return copyText(p,"ai-toast","ai-prompt-box");
+    const out=document.getElementById("ai-out-"+i);out.hidden=false;out.textContent="생각하는 중…";b.disabled=true;
+    try{const {text}=await CAP.sample(p,{onText:({text})=>{out.textContent=text}});ui.aiOut[i]=text}
+    catch(e){out.textContent=e?.text||"";if(!e?.text)out.hidden=true;const t=document.getElementById("ai-toast");if(t)t.textContent=SAMPLE_ERR[e?.code]||"답변을 만들지 못했어요.";if(e?.code==="not_granted")return copyText(p,"ai-toast","ai-prompt-box")}
+    finally{b.disabled=false}});
+  /* 대학 분석 */
+  const U=ui.u;
+  on("u-univ","oninput",e=>{U.univ=e.target.value;syncRun()});
+  on("u-dept","oninput",e=>{U.dept=e.target.value});
+  on("u-dept","onchange",()=>{U.files.forEach(f=>{if(f.pages&&!f.bad&&hangulCount(f.pages.join(""))>=100)f.status=`${f.pages.length}쪽 · '${deptKey()}' 관련 ${relevantPages(f).length}쪽 찾음`});show(current)});
+  on("u-kind","onchange",e=>{U.kind=e.target.value});
+  on("u-paste","oninput",e=>{U.paste=e.target.value;syncRun()});
+  on("u-file","onchange",e=>{U.error="";addFiles([...e.target.files]);e.target.value=""});
+  const drop=document.getElementById("drop");if(drop){drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};drop.ondragleave=()=>drop.classList.remove("over");drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");U.error="";addFiles([...e.dataTransfer.files])}}
+  each("[data-rmfile]",b=>b.onclick=()=>{U.files.splice(+b.dataset.rmfile,1);show(current)});
+  each("[data-range]",inp=>inp.onchange=()=>{U.files[+inp.dataset.range].range=inp.value.trim()});
+  on("u-run","onclick",runAnalysis);
+  on("u-stop","onclick",()=>U.ctl?.abort());
+  on("u-copy","onclick",()=>{const {text}=buildDoc(40000);copyText(analysisPrompt(text,true),"u-toast","u-prompt-box")});
+  each("[data-show-an]",b=>b.onclick=()=>{U.showIdx=+b.dataset.showAn;show(current)});
+  each("[data-del-an]",b=>b.onclick=()=>twoStep(b,"정말 삭제",()=>{const i=+b.dataset.delAn,x=D.analyses[i];removeWithUndo("분석 결과를",()=>{D.analyses.splice(i,1);U.showIdx=null},()=>D.analyses.splice(i,0,x))}));
+  each("[data-add-track]",b=>b.onclick=()=>{const[ai,ki]=b.dataset.addTrack.split("-").map(Number);const a=D.analyses[ai];const k=a.result.tracks[ki];
+    let t=D.targets.find(x=>x.univ===a.univ&&x.dept===a.dept);if(!t){t={univ:a.univ,dept:a.dept,kind:a.kind||"4년제",tracks:[]};D.targets.push(t)}
+    const yr=(String(a.result.docYear||"").match(/20\d\d/)||[])[0];
+    t.tracks.push({name:k.name,type:["교과","학종","실기","면접"].includes(k.type)?k.type:"교과",reflect:["all","core","major"].includes(k.reflectKey)?k.reflectKey:"all",cut50:k.cut50??null,cut70:k.cut70??null,compete:k.compete??null,quota:k.quota??null,year:yr?+yr:null,...(k.myConverted!=null?{myOverride:+k.myConverted}:{})});
+    commit()});
+  each("[data-del-target]",b=>b.onclick=()=>{const i=+b.dataset.delTarget,x=D.targets[i];removeWithUndo(`'${x.univ}' 목표를`,()=>D.targets.splice(i,1),()=>D.targets.splice(i,0,x))});
+  each("[data-del-track]",b=>b.onclick=()=>{const[ti,ki]=b.dataset.delTrack.split("-").map(Number);const t=D.targets[ti],k=t.tracks[ki];removeWithUndo(`'${k.name}' 전형을`,()=>{t.tracks.splice(ki,1);if(!t.tracks.length)D.targets.splice(ti,1)},()=>{if(!t.tracks.length)D.targets.splice(ti,0,t);t.tracks.splice(ki,0,k)})});
+  on("f-track","onsubmit",e=>{e.preventDefault();const u=val("t-univ"),d=val("t-dept");let t=D.targets.find(x=>x.univ===u&&x.dept===d);if(!t){t={univ:u,dept:d,kind:val("t-kind"),tracks:[]};D.targets.push(t)}
+    t.tracks.push({name:val("t-name"),type:val("t-type"),reflect:val("t-reflect"),cut50:num("t-c50"),cut70:num("t-c70"),compete:num("t-comp"),quota:num("t-quota"),year:num("t-year")});commit()});
+  on("copy-all","onclick",()=>copyText(fullPrompt(),"all-toast","all-box"));
+  /* 데이터 */
+  on("f-student","onsubmit",e=>{e.preventDefault();D.student={...D.student,name:val("s-name"),entryYear:num("s-entry"),school:val("s-school"),dept:val("s-dept"),gradeScale:num("s-scale"),grade:num("s-grade"),dream:val("s-dream"),
+    dreamHistory:[1,2,3].map(y=>({y,v:val("s-d"+y)})).filter(h=>h.v)};D.meta.sample=false;commit("저장했어요.")});
+  on("remind-save","onclick",()=>backup(false));
+  on("remind-later","onclick",()=>{D.meta.snooze=iso(addDays(TODAY,3));save();show(current)});
+  on("backup","onclick",()=>backup(false));
+  each("#backup-clear",b=>b.onclick=()=>twoStep(b,"파일을 저장한 뒤 지워요. 한 번 더 누르세요",()=>backup(true)));
+  on("copy-convert","onclick",()=>copyText(CONVERT_PROMPT,"json-toast","json-box"));
+  on("merge-json","onclick",()=>mergeJSON(document.getElementById("json-box").value));
+  on("file-in","onchange",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>restore(r.result);r.readAsText(f)});
+  each("#reset-sample",b=>b.onclick=()=>twoStep(b,"한 번 더 누르면 샘플로 바뀝니다",()=>replaceAll(makeSample(),"샘플 데이터로 바꿨어요.")));
+  each("#reset-empty",b=>b.onclick=()=>twoStep(b,"한 번 더 누르면 모두 지워집니다",()=>replaceAll(makeEmpty(),"기록을 모두 지웠어요.")));
+}
+function syncRun(){const U=ui.u;const r=document.getElementById("u-run"),c=document.getElementById("u-copy");const ok=(U.files.length||U.paste.trim())&&U.univ.trim();if(r)r.disabled=!ok||U.busy;if(c)c.disabled=!ok}
+async function backup(clear){const t=document.getElementById("backup-toast");
+  const name=`${(D.student.name||"내").replace(/[\\/:*?"<>|]/g,"")}_포트폴리오_${TODAY_ISO}.json`;
+  const prev=D.meta;D.meta={...prev,lastBackup:TODAY_ISO,sinceBackup:0};delete D.meta.snooze;
+  try{await CAP.downloads.save({filename:name,data:JSON.stringify(D,null,1)});
+    save();const bl=document.getElementById("backup-last");if(bl)bl.textContent=backupInfo();
+    if(!t){show(current);snack(`${name} 파일을 내려받았어요. 다운로드 폴더에서 확인하세요.`)}
+    if(clear&&CAP.downloads.confirmed===false){await new Promise(z=>setTimeout(z,600));if(!confirm(`다운로드 폴더에 '${name}' 파일이 있는지 확인하세요.\n\n파일이 있으면 [확인]을 눌러 이 기기의 기록을 지웁니다.\n파일이 없으면 [취소]를 누르세요.`)){show(current);document.getElementById("backup-toast").textContent="지우지 않았어요. 기록은 그대로 있어요.";return}}
+    if(clear){hideSnack();try{localStorage.removeItem(KEY);localStorage.removeItem(DRAFT_KEY)}catch(e){}D=makeEmpty();ui.drafts={};show(current);document.getElementById("backup-toast").textContent=`${name} 저장 후 이 기기에서 지웠어요.`}
+    else if(t)t.textContent=CAP.downloads.confirmed===false?`${name} 파일을 내려받았어요. 다운로드 폴더에서 확인하세요.`:`${name} 저장했어요.`}
+  catch(e){D.meta=prev;if(t)t.textContent=e?.code==="declined"?"저장을 취소했어요. 기록은 그대로 있어요.":"파일을 저장하지 못했어요. 기록은 그대로 있어요."}}
+function restore(text){const t=document.getElementById("backup-toast");
+  try{const o=JSON.parse(text);if(!o||typeof o!=="object"||(!o.grades&&!o.records&&!o.activities))throw 0;if(!D.meta?.sample&&(D.records.length||D.grades.length)&&!confirm(`지금 기록(성적 ${D.grades.length}과목, 활동 ${D.records.length}건)이 백업 파일의 내용으로 바뀝니다. 불러올까요?`)){if(t)t.textContent="불러오지 않았어요. 기록은 그대로 있어요.";return}
+    D=normalize(o);D.meta.sample=false;D.meta.lastBackup=D.meta.lastBackup||TODAY_ISO;D.meta.sinceBackup=-1;commit();document.getElementById("backup-toast").textContent=`불러왔어요 · 성적 ${D.grades.length}과목, 기록 ${D.records.length}건`}
+  catch(e){if(t){t.textContent="이 파일은 포트폴리오 백업 파일이 아니에요.";t.style.color="var(--risk)"}}}
+function mergeJSON(text){const t=document.getElementById("json-toast");
+  try{const m=text.match(/\{[\s\S]*\}/);const o=JSON.parse(m?m[0]:text);
+    if(D.meta.sample){D=makeEmpty()}
+    const g=Array.isArray(o.grades)?o.grades:[];const r=(Array.isArray(o.records)?o.records:Array.isArray(o.activities)?o.activities:[]).filter(x=>x&&TYPES[x.type]);
+    D.grades.push(...g);D.records.push(...r.map(x=>({related:false,...x})));
+    if(o.student)D.student={...D.student,...Object.fromEntries(Object.entries(o.student).filter(([k,v])=>v!==""&&v!=null&&!(Array.isArray(v)&&!v.length)))};
+    D.meta.sample=false;commit();document.getElementById("json-toast").textContent=`더했어요 · 성적 ${g.length}과목, 기록 ${r.length}건`}
+  catch(e){if(t){t.textContent="형식이 맞지 않아요. Claude가 준 중괄호 { } 전체를 붙여 넣었는지 확인하세요.";t.style.color="var(--risk)"}}}
+
+document.getElementById("tabs").onclick=e=>{const b=e.target.closest(".tab");if(b){ui.editIdx=null;ui.prefill=null;ui.convertFrom=null;ui.formOpen=false;ui.gradeAdd=null;ui.f={sem:"전체",sub:"전체"};go(b.dataset.tab==="tasks"?ui.lastRec:b.dataset.tab)}};
+document.getElementById("start-mine").onclick=e=>twoStep(e.currentTarget,"샘플을 지우고 시작할까요? 한 번 더",()=>{D=makeEmpty();ui.drafts={};saveDrafts();commit();go("data")});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+/* Photo-assisted grade entry: all OCR runs in a browser worker. */
+function activeGradeScale(){return Number(D?.student?.gradeScale)||9;}
+const PHOTO={image:'',name:'',text:'',rows:[],sem:'',scale:9,kind:'학기 성적',layout:'simple',busy:false,status:'사진을 선택하거나 촬영해 주세요.',worker:null,run:0};
+function photoPanel(){const p=PHOTO;return `<section class="panel photo-panel open-form"><div class="panel-head"><h2>성적표 사진 등록</h2><span class="label">촬영 → 글자 인식 → 확인 → 저장</span></div><p class="small">성적표의 과목·학점·등급 부분을 밝고 반듯하게 촬영하세요. 이름·학번은 가리고 표 부분만 잘라 올려도 됩니다.</p><div class="btnrow"><label class="btn" for="photo-camera">📷 성적표 촬영</label><input class="sr-file" aria-label="촬영할 성적표 사진" id="photo-camera" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><label class="btn ghost" for="photo-album">사진 파일 선택</label><input class="sr-file" aria-label="성적표 사진 파일" id="photo-album" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn plain sm" id="photo-demo">예시 사진으로 체험</button><span class="note">JPG · PNG · WEBP / 한 장씩, 최대 20MB</span></div><p class="note">사진은 이 브라우저에서만 인식합니다. 최초 인식에는 인터넷으로 인식 프로그램·언어 자료를 내려받습니다. 사진 원본은 영구 저장하지 않으며, 확인한 성적만 저장합니다.</p><div class="photo-grid"><div><div class="photo-preview">${p.image?`<a href="${p.image}" target="_blank" rel="noopener" aria-label="성적표 사진 크게 보기"><img src="${p.image}" alt="선택한 성적표 사진"></a>`:'<span>여기에 성적표 사진이 표시됩니다.</span>'}</div><p class="note">${esc(p.name||'휴대전화에서는 촬영 기능을 지원하는 브라우저로 열어 주세요.')}</p><div class="btnrow"><button class="btn ghost sm" id="photo-rotate" ${!p.image||p.busy?'disabled':''}>90° 회전</button><button class="btn" id="photo-ocr" ${!p.image||p.busy?'disabled':''}>${p.busy?'인식 중…':'사진에서 글자 읽기'}</button><button class="btn plain sm" id="photo-cancel" ${p.busy?'':'hidden'}>인식 중지</button></div><p id="photo-status" role="status" aria-live="polite" class="note">${esc(p.status)}</p></div><div><div class="formgrid photo-options"><div class="field"><label for="photo-sem">성적 학기</label><select id="photo-sem">${SEMS.map(s=>`<option ${s===(p.sem||curSem())?'selected':''}>${s}</option>`).join('')}</select></div><div class="field"><label for="photo-scale">성적표 등급 체계</label><select id="photo-scale"><option value="9" ${p.scale===9?'selected':''}>9등급제</option><option value="5" ${p.scale===5?'selected':''}>5등급제</option></select></div><div class="field"><label for="photo-kind">성적 구분</label><select id="photo-kind">${['학기 성적','중간고사','기말고사'].map(k=>`<option ${p.kind===k?'selected':''}>${k}</option>`).join('')}</select></div><div class="field"><label for="photo-layout">사진의 표 열 순서</label><select id="photo-layout"><option value="simple" ${p.layout==='simple'?'selected':''}>과목 · 학점 · 석차등급</option><option value="report" ${p.layout==='report'?'selected':''}>과목 · 학점 · 원점수 · 성취도 · 석차등급</option><option value="school" ${p.layout==='school'?'selected':''}>교과 · 과목 · 학점 · 원점수/평균 · 성취도 · 석차등급</option></select></div></div><label for="photo-text" class="small">인식한 글자 · 원본과 대조해 고칠 수 있어요</label><textarea id="photo-text" rows="8" placeholder="인식 후 글자가 표시됩니다. 직접 붙여 넣기도 가능해요.\n예: 국어 3 2\n예: VR 콘텐츠 제작 4 1">${esc(p.text)}</textarea><p class="note">표 열 순서를 먼저 맞춰 주세요. 열이 붙었거나 순서가 다르면 아래 표에서 직접 수정하세요. A·B 성취도를 석차등급으로 변환하지 않습니다.</p><div class="btnrow"><button class="btn ghost" id="photo-parse">확인할 성적 표 만들기</button><button class="btn plain" id="photo-add">행 직접 추가</button></div></div></div><div id="photo-review">${photoReview()}</div></section>`;}
+function photoReview(){const p=PHOTO;if(!p.rows.length)return '<p class="note">검토할 후보가 없습니다. 새 사진을 인식한 뒤 ‘확인할 성적 표 만들기’를 눌러 주세요.</p>';return `<h3>원본 대조 · ${p.rows.length}개 후보</h3><p class="note">모든 행은 미확인 상태입니다. 원본과 맞는 행만 ‘확인’에 체크해 주세요. 같은 학기·구분·과목·등급 체계는 중복 저장하지 않습니다.</p><div class="tablewrap"><table class="photo-table"><thead><tr><th>확인</th><th>과목</th><th>영역</th><th>학점</th><th>원점수</th><th>성취도</th><th>석차등급</th><th></th></tr></thead><tbody>${p.rows.map((r,i)=>`<tr><td><input type="checkbox" data-photo-row="${i}" data-key="checked" aria-label="${i+1}행 원본 확인" ${r.checked?'checked':''}></td><td><input data-photo-row="${i}" data-key="subject" aria-label="${i+1}행 과목" value="${esc(r.subject)}"><small class="photo-source">${esc(r.source||'직접 입력')}</small></td><td><select data-photo-row="${i}" data-key="area" aria-label="${i+1}행 영역">${AREAS.map(a=>`<option ${a===r.area?'selected':''}>${a}</option>`).join('')}</select></td>${['units','score','achievement','grade'].map(k=>`<td><input data-photo-row="${i}" data-key="${k}" aria-label="${i+1}행 ${({units:'학점',score:'원점수',achievement:'성취도',grade:'석차등급'})[k]}" value="${esc(r[k]??'')}" ${k==='achievement'?'maxlength="1"':'inputmode="decimal"'}></td>`).join('')}<td><button class="del" data-photo-del="${i}" aria-label="${i+1}행 후보 삭제">×</button></td></tr>`).join('')}</tbody></table></div><div class="btnrow" style="margin-top:16px"><label class="small"><input type="checkbox" id="photo-replace"> 중복된 기존 성적을 확인한 값으로 교체</label><button class="btn" id="photo-save">확인한 행만 성적에 저장</button></div><p role="alert" id="photo-error" class="note" style="color:var(--risk)"></p><p class="note">사진으로 입력한 중간·기말 원점수와 석차등급 없는 과목은 학기 평균에서 제외됩니다. 5등급과 9등급 자료는 섞어 계산하지 않습니다. 현재 분석 체계: ${activeGradeScale()}등급제 · '내 정보'에서 변경 가능</p>`;}
+function photoStatus(msg){PHOTO.status=msg;const e=document.getElementById('photo-status');if(e)e.textContent=msg;}
+function updatePhotoReview(){document.getElementById('photo-review').innerHTML=photoReview();}
+function parsePhotoRows(text,layout){const out=[];for(const source of text.split(/\r?\n/)){let line=source.trim().replace(/[|\t]/g,' ').replace(/\s+/g,' ');if(!line||/과목.*(단위|학점|등급)|^(합계|평균|성명|학번|학년|학기|석차등급)/.test(line))continue;
+ // A numeric credit cell is required; subject-name digits without a separating space stay in the name.
+ const m=line.match(/^(.+?)\s+(\d+(?:\.\d+)?)\s+(.+)$/);if(!m||!/[가-힣A-Za-z]/.test(m[1]))continue;
+ let subject=m[1],area='기타';const tail=m[3].trim().split(/\s+/);let grade='',score='',achievement='';
+ if(layout==='school'){const a=subject.split(' ')[0];if(AREAS.includes(a)){area=a;subject=subject.slice(a.length).trim();}}
+ if(layout==='simple'){if(tail.length!==1||!/^([1-9]|[A-E]|P|-|—|·)$/.test(tail[0]))continue;if(/^[1-9]$/.test(tail[0]))grade=tail[0];else if(/^[A-EP]$/.test(tail[0]))achievement=tail[0];}
+ else {if(tail.length<2)continue;const sc=tail[0].match(/^\d+(?:\.\d+)?/);score=sc?sc[0]:'';const ach=tail.find(t=>/^[A-EP](?:\(|$)/.test(t));achievement=ach?ach[0]:'';const last=tail.at(-1);grade=/^[1-9]$/.test(last)?last:'';}
+ if(area==='기타'){if(/^(국어|문학|독서|화법)/.test(subject))area='국어';else if(/^영어/.test(subject))area='영어';else if(/^(수학|확률|미적분|기하)/.test(subject))area='수학';else if(/VR|3D|콘텐츠|디자인|모델링|프로그래밍|영상|게임/.test(subject))area='전문';}
+ out.push({subject,area,units:m[2],score,achievement,grade,source,checked:false});if(out.length>=100)break;}return out;}
+async function pickGradePhoto(file){if(!file||PHOTO.busy)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){photoStatus('JPG·PNG·WEBP 사진을 선택해 주세요. HEIC는 JPG로 변환한 뒤 올려 주세요.');return;}if(file.size>20*1024*1024){photoStatus('사진을 20MB 이하로 줄여 주세요.');return;}const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();if(img.width*img.height>60000000)throw Error('사진 해상도가 너무 큽니다. 표 부분을 잘라 올려 주세요.');const ratio=Math.min(1,2600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*ratio);c.height=Math.round(img.height*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);PHOTO.image=c.toDataURL('image/png');PHOTO.name=file.name;PHOTO.text='';PHOTO.rows=[];PHOTO.status='사진을 확인한 뒤 글자 읽기를 눌러 주세요.';show('grades');}catch(e){photoStatus(e.message||'사진을 읽지 못했습니다. JPG 사진으로 다시 올려 주세요.');}finally{URL.revokeObjectURL(url);}}
+async function rotateGradePhoto(){if(!PHOTO.image||PHOTO.busy)return;const img=new Image();img.src=PHOTO.image;await img.decode();const c=document.createElement('canvas');c.width=img.height;c.height=img.width;const x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(img,0,0);PHOTO.image=c.toDataURL('image/png');show('grades');}
+let photoScriptPromise;
+function loadPhotoOCR(){if(window.Tesseract)return Promise.resolve();if(photoScriptPromise)return photoScriptPromise;photoScriptPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';const timer=setTimeout(()=>{s.remove();reject(Error('OCR 프로그램 다운로드 시간이 초과되었습니다.'));},30000);s.onload=()=>{clearTimeout(timer);resolve()};s.onerror=()=>{clearTimeout(timer);reject(Error('OCR 프로그램을 받지 못했습니다. 인터넷 연결과 학교망의 jsDelivr 허용 여부를 확인해 주세요.'))};document.head.appendChild(s)}).catch(e=>{photoScriptPromise=null;throw e});return photoScriptPromise;}
+async function recognizeGradePhoto(){const p=PHOTO;if(!p.image||p.busy)return;const run=++p.run;p.busy=true;p.status='인식 프로그램 준비 중… 첫 실행은 잠시 걸릴 수 있어요.';show('grades');let timer,worker;try{const job=(async()=>{await loadPhotoOCR();if(run!==p.run)throw Error('인식 중지');worker=await Tesseract.createWorker('kor+eng',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',langPath:'https://tessdata.projectnaptha.com/4.0.0',logger:m=>{if(run===p.run)photoStatus((m.status==='recognizing text'?'성적표 글자 인식 중':'언어·인식 자료 준비 중')+' '+Math.round((m.progress||0)*100)+'%');}});if(run!==p.run){await worker.terminate();throw Error('인식 중지');}p.worker=worker;await worker.setParameters({preserve_interword_spaces:'1',tessedit_pageseg_mode:'6'});const result=await worker.recognize(p.image);return result.data.text;})();const text=await Promise.race([job,new Promise((_,rej)=>{timer=setTimeout(()=>rej(Error('인식 시간이 초과되었습니다. 사진을 표 부분만 잘라 다시 시도하거나 직접 입력해 주세요.')),150000)})]);if(run!==p.run)return;p.text=text;p.rows=[];p.status=text.trim()?'글자를 읽었습니다. 표 열 순서를 맞춘 뒤 확인할 성적 표를 만들어 주세요.':'읽은 글자가 없습니다. 더 선명한 사진을 올리거나 직접 입력해 주세요.';}catch(e){if(run===p.run)p.status=e.message||'인식하지 못했습니다. 선명한 사진 또는 직접 입력을 이용해 주세요.';}finally{clearTimeout(timer);if(worker)await worker.terminate().catch(()=>{});if(run===p.run){p.run++;p.worker=null;p.busy=false;if(current==='grades')show('grades');}}}
+function buildPhotoImport(rows,settings,existing,replace){const selected=rows.filter(r=>r.checked);if(!selected.length)throw Error('원본과 대조한 행의 확인 체크박스를 선택해 주세요.');const next=existing.map(r=>({...r})),seen=new Set();let added=0,replaced=0,skipped=0;
+ for(const r of selected){const subject=r.subject.trim(),units=Number(r.units),grade=String(r.grade??'').trim()===''?null:Number(r.grade),score=String(r.score??'').trim()===''?null:Number(r.score),achievement=(r.achievement||'').trim().toUpperCase();if(!subject||!Number.isFinite(units)||units<=0||units>30)throw Error('과목명과 0 초과~30 이하 학점을 확인해 주세요.');if(!AREAS.includes(r.area))throw Error('교과 영역을 확인해 주세요.');if(grade!==null&&(!Number.isInteger(grade)||grade<1||grade>settings.scale))throw Error(subject+': 석차등급을 '+settings.scale+'등급 체계 안에서 확인해 주세요.');if(score!==null&&(!Number.isFinite(score)||score<0||score>100))throw Error(subject+': 원점수는 0~100 사이여야 합니다.');if(achievement&&!/^[A-EP]$/.test(achievement))throw Error(subject+': 성취도는 A~E 또는 P입니다.');if(grade===null&&score===null&&!achievement)throw Error(subject+': 등급·원점수·성취도 중 하나를 입력해 주세요.');const key=subject.replace(/\s/g,'');if(seen.has(key))throw Error('확인 표 안에 같은 과목이 중복되어 있어요: '+subject);seen.add(key);const item={sem:settings.sem,subject,area:r.area,units,grade,score,achievement,scale:settings.scale,kind:settings.kind,source:'성적표 사진 · 사용자 확인',verifiedAt:new Date().toISOString()};const idx=next.findIndex(g=>g.sem===item.sem&&g.subject.replace(/\s/g,'')===key&&(g.kind||'학기 성적')===item.kind&&(g.scale||9)===item.scale);if(idx>=0){if(replace){next[idx]=item;replaced++;}else skipped++;}else {next.push(item);added++;}}
+ return {grades:next,added,replaced,skipped};}
+function savePhotoGrades(){const p=PHOTO;try{if(p.busy)throw Error('사진 인식이 끝난 뒤 저장해 주세요.');if(!SEMS.includes(p.sem||curSem()))throw Error('학기를 확인해 주세요.');if(D.meta.sample&&!confirm('현재 예시 기록에 성적을 추가합니다. 본인 기록을 시작하려면 취소 후 상단의 내 기록 시작을 이용하세요. 예시와 함께 저장할까요?'))return;const result=buildPhotoImport(p.rows,{sem:p.sem||curSem(),scale:p.scale,kind:p.kind},D.grades,document.getElementById('photo-replace')?.checked);if(!result.added&&!result.replaced)throw Error('선택한 성적은 모두 이미 있습니다. 수정하려면 기존 성적 교체를 선택하세요.');const next={...D,grades:result.grades,meta:{...D.meta,updated:TODAY_ISO,sinceBackup:(D.meta?.sinceBackup||0)+1}};try{localStorage.setItem(KEY,JSON.stringify(next));}catch{throw Error('브라우저 저장 공간이 부족하거나 저장이 차단되었습니다. 기존 성적은 변경하지 않았습니다.');}D=next;p.rows=[];p.status=`성적 ${result.added}건 추가 · ${result.replaced}건 교체 · ${result.skipped}건 중복 제외. 사진은 새로고침하면 사라집니다.`;show('grades');}catch(e){const el=document.getElementById('photo-error');if(el)el.textContent=e.message;else photoStatus(e.message);}}
+function bindPhoto(){on('photo-demo','onclick',()=>{if(PHOTO.busy)return;PHOTO.image='data:image/png;base64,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RQoDcsDw4cO1Wq0Qoly5cmfPnt26dWuvXr3Kly/v6OioXHfdunXruXPn3rlz591331UeGTt2rPGwDBOpVColSsjYzZs3GzRosGvXLiGERqNZtWpVjx49hBB6vf7DDz/s0aOH8inXSjx//nzAgAHK2sCKFSsq14E7OTlt3LhRWUty8uTJrl27pqam5nBhjx49mjNnjtL+6KOPLL420N7efv369W+88YaDg4NFBvTw8Mj5g+GV9U1CiGrVquXw1AAAALAUKw1ldDqdct/KvxnPFyhdurQFZ+zevfvVq1dTU1NftSdixowZSs++ffu+qk9aWlpYWNj06dP5R1HkFX///feZM2eEEAULFgwMDHzjjTde1bNw4cK//fabcvt1UlLS6tWrMxi2Z8+eL/zt0Ov1xn03r/Lzzz/XrVs3JCRECFGoUKFdu3YNGTJkw4YNo0aNUjps3ry5WrVq6RfR5G8jR45UTtWxtbVdt26dMaGoW7fujh07lBA5MDCwTZs2OXzy8ccff6wcuO7q6jpmzJjsmKJTp07nz59PTk428YybjEVGRmbwY3n8+PFZ3yH1b23btlXGX7169b9/tWbNmtnxvgEAAMCyrDGUCQ4OtrOz02g0ffr0+fevGo+WsGwoA1inkydPKo0ePXqUL18+4842NjajR49W2kePHrVgGcpOnIEDByqrQry8vIKDg9u0aSOEUKvVCxcuXLlypaOjoxDiwYMHffr0adq0aXBwsAULyIUmTJjw448/Ku158+bVq1cv/a/6+fn9+uuvyuqPv/76q379+idOnMiZwnbu3Pnbb78p7ZkzZ5q4z+ilxwwtW7YsOys1lYkb6ywrNDQ05ycFAABAZlljKBMREaHcrvrC0Z4K4//IZnycZ27+AADkHtHR0UrDlL1F6btFRUVZpACdTrdw4cJKlSpt27ZNeaVr165///137dq103cbNmzYuXPnjAt5jh49+tZbbzVq1CgwMNAiZeQqOp3u/fffnzp1qvLl6NGjP/zww3938/f3/+2335TlM6GhoU2bNh09enRMTEy21hYRETFixAil/dZbbw0ZMsTsoQwGw927dy1TVta8No7MDlZ1gxgAAEDeZY2hTMYuXbqkNDK7Sz/3fAAAcg93d3elcfPmTVP637p1S2lY5DaZ33//vVatWh9//PGzZ8+EEI6OjgsXLty+fbvxUOH0KleufObMmblz5xpPMDlx4oTxruh849GjR507dzbeVDV27Ni5c+e+qvO77757+PBhLy8vIYROp5s/f365cuWybwmGVqv19/ePjIwUQri6uv7yyy9Z2app4jFDOWDatGkW2SSVKefPn5f9fQMAAOD1CGVedO7cOaVRvXr1TD2Yez4AALlHkyZNlMbmzZtv3LiRcefnz58bA4KmTZtmZd6jR4/Wq1eva9euly9fVl7p3LlzSEiI8fiYl1L2T127du39999XTlT55ptvslJGbrNz587q1avv3btX+XLixIkzZ87M+JH69etfuHChV69eypfFixf39PTMpvJGjhxp3CT1zTffZGqiDI4ZyqYjXTLGkS4AAAAwBaHM/0hOTlbus7CxsfH19c2gp8U/AIwfP14Zef369XwAQL7h6+vbvHlzIURycnKbNm3Onj37qp5Pnz7t3r278VTgrOxbEULMmjVLGUoIUbly5R07duzcuTPjPYlGJUuWXLp06c2bN/ft29ewYcOslJGrHDlypEuXLso9046OjmvWrDExcipatOiGDRv27Nnz5ptvrlq1yt7ePjvK+/TTT1etWmX88rvvvnv48KFFRuZIFwAAAORatrILyF00Gs23334bFhZWunRps69K5QMAkN6KFStq166dmJgYFhZWv379bt269ezZs27dusWLF7e1tX369OmVK1d27969evXqp0+fKo/MnTu3ZMmSWZl00qRJu3btqlSp0tdff927d28zrrf38vJStu28QPX/G2pUee0StLp161avXv3SpUvVqlXbtGlTlSpVMvV4+/bt27dvn021ffHFF/PmzVPabm5u0dHR4eHhfn5+wcHBxYoVy+LgHOkCAACAXItQ5n/Y2tp++eWXWRyEDwBAej4+Pvv37+/YseOzZ8/0ev3WrVu3bt36qs4qlWrGjBmvvdz6terUqRMSEuLj42NGHJOxb775JiQkxN7evmrVqpYdObsVKFBg69atmzdvHj16dIECBSw7eNu2bc+dO2dvb//SJCsDz58/Hzp06C+//KJ8+dFHH02aNKlly5b//PPP1atXmzZt+ueff2bxLrxp06ZNmzYtKyMAAAAA2YRQxvL4AAC8oHHjxleuXPn444+3bdtmMBhe1c3X13fx4sVvvfWWRSatXLmyRcZ5wYABA7Jj2JxRsWLFrOfOL2U8OThToqKievXqdfjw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OLFz586DBw/ev3//yZMn9vb2ZcqUqV+/vr+/f7t27Uxc9pKamqo0UlJSsrNYAAAAAACQb1lRKHPy5MmxY8ceOXIk/Ytarfby5cuXL19etWqVj4/P7NmzO3funE0F6PX6nTt3btmy5ezZsw8ePEhJSXF2dq5UqVKrVq2GDBlStmzZbJoXAAAAAADkQtayfWnevHljx45NS0t7bc/33ntv8eLFGo0mgz5mbCC6fv16jx49Ll68+NJftbGxGTdu3OTJk21tXx+TsX0JVuvx48dBQUFHjhy5fPny7du3Y2NjU1JSChYsWKRIkcqVK9euXbtr167169eXXWa+xfsPAAAAWJZVhDLz588fPXq00i5QoMCgQYPefvvtN954o2jRogkJCTdv3gwKClq2bNn9+/eVPj179tywYUMGW5kyG4vs3r27T58+cXFxGXdr2LDh/v37nZycMu5GKAMrdOHChc8//zw4OFin02Xc09fXd+bMmZ06dcqZwqwE7z8AAACQHfL/ldjHjh377LPPlHaDBg2uX7++ZMmSdu3aeXh4aDQaFxeXevXqffnll6GhoV988YXSbePGjbNnz7ZUARcvXuzevbuSyNjY2Lz33ntHjhyJjY3VarX37t1bu3Zt9erVlZ4nTpzw9/d//vy5paYG8o21a9cePHjwtYmAECIkJKRz586jRo0ypTNMxPsPAAAAZIf8H8p8+umner1eCFGrVq2goKDSpUu/tJtGo/nuu+++++475cuxY8eqXk1ZqGKK5ORkf3//5ORkIUTBggX37NmzYsWKJk2aFC5cWKPRlC5desCAAefOnevfv7/S/88//5wxY0ZWv2cg33F3dxdCaDSa5s2bf/vtt7t3775z5058fLxWq42Kijpw4MCECRMqVKhg7L9o0aJRo0bJqze/4f0HAAAAskM+37505MiRZs2aCSHUavX58+dr1qz52kdatGhx+PBhE8d/7QaiBQsWfPLJJ0p779697dq1e2k3g8HQvXv3rVu3CiEKFChw9erVMmXKvGpMti/BCoWEhBw/frxbt26urq6v6qPX69euXfvhhx8mJSUprwQGBrZu3TqnaszPeP8BAACA7JDPV8rs3LlTabRr186UREYIMWnSJEvN/vz5c+M2qCFDhrwqkRFCqFSqZcuWFStWTAiRnJw8d+5cS9UA5A++vr7Dhg3LIBEQQqjV6sGDBwcGBtrZ2SmvLFq0KEeqy/94/wEAAIDskM9DmePHjyuN9u3bm/hIs2bNjB88Ll68aHiZDJaxpBccHBweHi6EUKlU48ePz7izm5ubcbX/+vXrtVqtiQUDSK9x48bjxo1T2vv27eOvUg7j/QcAAABMl89DmcjISKWR/rCDjKnV6ooVKyrtc+fOZWX23bt3K40WLVqYUkBAQICNjY0Q4smTJwcOHMjK1IA1Gzp0qNLQarURERFyi7FCvP8AAACAifJ5KPP06VOlUbhwYdOfcnFxURoxMTFZmf3QoUNKw8/Pz5T+bm5u9evXV9pHjhzJytSANStdurRa/Z8fbln8Wwwz8P4DAAAAJsrnoYwxXjGmM6aIjo5WGpmKcl5gMBhu3LihtBs1amTiUy1btlQaxo1XADLr2bNnyp1rQgjlqCbkJN5/AAAAwET5PJQpUaKE0rh69aqJj2i12uvXryvtcuXKmT31vXv3lJuwRWY2T1WtWlVphIaGmj01YOWCg4OVhqenp6enp9xirBDvPwAAAGCifB7KKPdhCyH++OMPEx/Zs2dPXFycEKJIkSJNmjQxe+qoqCilYWtrW7JkSROf8vHxURoRERFpaWlmzw5YLb1eP3PmTKU9YMAAucVYId5/AAAAwHT5PJTp2rWr0ggODj569Ohr++t0ugkTJijt2NhYOzs71cuEhYW9dqj4+Hil4eTkpFKpTCy4SJEixko0Go3ZswPWSafTBQQEnDhxQgjh6ek5duxY2RVZF95/AAAAIFPyeShTr169Vq1aKe1Bgwa99sjJDz/88PLlyxaZOikpSWk4ODiY/lTBggUtMjtghYKDgxs3brxixQohhJOT044dO7JyLBQyi/cfAAAAyCxb2QVku7lz59arVy81NTU0NLRZs2ZbtmypXLnyv7vFx8e///77v/76q6XmdXR0VBopKSmmP5WQkGCpAoD8ymAwaLXalJSU6OjoyMjIq1evnj9/ft++fXfu3FE6lC5detu2bXXq1JFbZ37F+w8AAABYSv4PZWrUqLF69eq+ffsKIa5cuVKjRo1+/fr5+/vXqVPH1dU1Pj7+2rVru3btWr58uXEdTceOHbdt22ZnZ/eqMb29vV+7h8jJyUlpxMfHGwwGE3cwGWuwsbFJTU21sbExb3Ygv/rjjz+6dOliMBhe+qv29vYBAQGTJk0y7gSEZfH+AwAAABaU/0MZIUSfPn10Ot2IESOSk5OfP3++Zs2aNWvWvKpz165df/vttwwSGRMZD/dNS0uLjIw03gOVsWvXrimNUqVKvTSRAaxcVFTUqxIBT0/PKVOm9OzZs0CBAjlclfXg/QcAAAAsKJ+fKWPUv3//kydPtm7dOoM+xYsX37Bhw/bt2+3t7bM+o6enZ6FChZT2rVu3THzq0qVLSqNixYpZrwHIf1xdXV+17iw8PHzw4MHFixefOHGi8UJ6WBbvPwAAAGBB1hLKCCFq1KgRGBh4+vTp8ePH169fv0SJEhqNxtHR0cfHp1evXuvWrbtz506vXr0sOGOVKlWUxrFjx0x8JCgoSGlk5TZuIB/r1q2bXq83GAx6vT4hISEqKurMmTPr168fNmxY8eLFhRBxcXFTpkxp1apVbGys7GLzId5/AAAAwIJUr1qIjgwYT3U5ceJEgwYNXtXtyy+/nDFjhhCiZcuWBw4ceO2w9+7d8/b2Vn5HDh069NZbb2VldsDaaLXalStXjh07Vrn7rH379rt37zb9QnpkEe8/AAAAkFlWtFIm53Xs2FFpHDp0yJQdTIsWLVISGU9Pz2bNmmVvcUC+Y2dn98EHHxw+fFi5h37v3r0bNmyQXZQV4f0HAAAAMotQxhzKqb12dnZFixbNoFvDhg19fHyEEAaDYcqUKRmPef/+/eXLlyvtQYMGqdX81gDmePPNN7/66iulPWfOHLnFWCHefwAAAMB0bF8SQohLly4FBgZevHjx8uXLUVFR8fHxiYmJBQsWdHZ2LlmyZM2aNd94442OHTt6eXllduTVq1cPHTpUae/cubNz584v7abT6dq1a6ccKFO0aNEbN264urq+aky2LwEZCw8PL126tNKOjIz08PCQW4+14f0HAAAATGTVoUxKSsry5csXLVpk4u1IdevW/fjjj3v37m36ZdXPnz+vV6/e33//LYRwcHDYunVrhw4dXuiTmprau3fv7du3K18uXrx45MiRGYxJKAO8lpOTU0JCghDiyJEjHJud83j/AQAAAFNY7x6Zw4cPV6hQ4ZNPPjH9vuqzZ8/279+/WrVqZ8+eNfERjUazefNmZ2dnIURKSkrnzp2HDh165MiRuLi4tLS0+/fv//TTT7Vq1TImMv369cs4kQFgCmNyqkQDyGG8/wAAAIAprHSlzNq1a4cNG5aWlqZ86eTk1KZNGz8/v6pVq5YvX97Z2blAgQJJSUlPnjy5fv36hQsXgoKCgoODjf3t7OxWr17dt29fE6cLDg729/d/8uRJxt26du26ceNGOzu7jLuxUgbIWGxsrIuLi9K+cOFCrVq1pJZjdXj/AQAAABNZYyhz8uTJ5s2ba7VaIYSjo+PEiRMDAgKUxSwZCA8Pnzdv3sKFC5VoRqPR/Pnnn82bNzdx0jt37vTo0eNVS2wcHBymT58+evRoU4YilAEytmbNmiFDhgghbGxsoqOjixQpIrsi68L7DwAAAJjIGkOZhg0bnjx5Ugjh5uYWHBzs6+tr+rOnT59u167d06dPhRDlypW7fv26ra2tic8aDIZdu3Zt2rTp9OnT4eHhqamphQsXrlKlStu2bYcOHVqyZEkTxyGUATKQkJBQu3btmzdvCiHatWu3d+9e2RVZF95/AAAAwHSmBgr5xuXLl5VERgixevXqTCUyQoh69ept2rSpdevWQojbt28HBQW1a9fOxGdVKlXnzp1fdQETgKxLSEjo2bOnkggIITihKYfx/gMAAACZYnUH/V68eFFplC5d2rx8xM/Pr3bt2kr71KlTFqsMwCusXLnS+Dc3A3/99Ve9evX27NmjfNm7d28yUIvg/QcAAACyidWtlHn06JHSKFu2rNmD+Pj4nD9/XggRGxtrkaoAvEpaWtr777+v1+t9fX39/PwaNmxYoUIFT09PZ2dne3v7hISEu3fvnjx5csOGDcHBwcanmjdvvnz5coll5xu8/wAAAED2sbpQpkSJEkrj4cOHZg9y//59peHq6mqBmgC8WnR0tF6vF0KEhISEhIQsXLjwtY8MGjRo6dKlDg4O2V9d/sf7DwAAAGQfq9u+VKNGDaVx69ato0ePmjHCuXPnjh8/rrQbNWpkscoAvIybm1uzZs1M6alSqfz8/I4ePbpmzRoSAUvh/QcAAACyjzXevtSkSZNjx44JIcqUKXPkyJHSpUub/uyNGzf8/PyUlTJVqlS5fPmyWp3TwRa3L8EKhYWF7d+//8yZMzdu3Hjw4EFMTExiYqLBYHBycnJxcalZs2bDhg27detWvnx52ZXmT7z/AAAAQHawxlDm9OnTTZs21Wq1QoiiRYvOmjWrX79+9vb2GT/19OnTZcuWTZ06NSkpSQjh4OAQHBxcr169nKj4fxHKAAAAAACQD1hjKCOEWLt27bBhw9LS0pQvixUr1rFjx+bNm1euXNnb29vZ2dnBwSEpKenp06ehoaEXL148ePBgYGBgcnKy0t/BwWHdunX+/v5SiieUAQAAAAAgH7DSUEYIcfjw4X79+j148CCzD/r6+v766681a9bMjqpMQSgDAAAAAEA+YHUH/Rq99dZbt27dmjt3rumHINSuXXvdunWXLl2SmMgIIYoVKyaEsLW1dXFxkVgGAAAAAADICutdKZPe33//vX///osXL4aEhDx69Cg+Pj4pKalAgQLOzs4lS5asXr36G2+80alTp7Jly8quVAgh9Hq9Vqu1sbHRaDSyawEAAAAAAGYilAEAAAAAAJDAercvAQAAAAAASEQoAwAAAAAAIAGhDAAAAAAAgASEMgAAAAAAABIQygAAAAAAAEhAKAMAAAAAACABoQwAAAAAAIAEhDIAAAAAAAASEMoAAAAAAABIQCgDAAAAAAAgAaEMAAAAAACABIQyAAAAAAAAEhDKAAAAAAAASEAoAwAAAAAAIAGhDAAAAAAAgASEMgAAAAAAABIQygAAAAAAAEhAKAMAAAAAACABoQwAAAAAAIAEhDIAAAAAAAASEMoAAAAAAABIQCgDAAAAAAAgAaEMAAAAAACABIQyAAAAAAAAEhDKAAAAAAAASEAoAwAAAAAAIAGhDAAAAAAAgASEMgAAAAAAABIQygAAAAAAAEhAKAMAAAAAACABoQwAAAAAAIAEhDIAAAAAAAASEMoAAAAAAABIQCgDAAAAAAAgAaEMAAAAAACABIQyAAAAAAAAEhDKAAAAAAAASEAoAwAAAAAAIAGhDAAAAAAAgASEMgAAAAAAABIQygAAAAAAAEhAKAMAAAAAACABoQwAAAAAAIAEhDIAAAAAAAASEMoAAAAAAABIQCgDAAAAAAAgAaEMAAAAAACABIQyAAAAAAAAEhDKAAAAAAAASEAoAwAAAAAAIAGhDAAAAAAAgASEMgAAAAAAABIQygAAAAAAAEhAKAMAAAAAACABoQwAAAAAAIAEhDIAAAAAAAASEMoAAAAAAABIQCgDAAAAAAAgAaEMAAAAAACABIQyAAAAAAAAEhDKAAAAAAAASEAoAwAAAAAAIAGhDAAAAAAAgASEMgAAAAAAABIQygAAAAAAAEhAKAMAAAAAACCBrewCgP+6ceOGVqv18vJydnaWXUsulfNv0ZMnTw4cOKDX6+vWrVuhQoWcmRQAAAAArAErZSBBYmJibGysTqdL/+KxY8cqVapUvXr1oUOHyiosl9Dr9UePHg0KCgoLC0v/upS36JdffunZs2fv3r0nT56cY5MCAAAAgDUglMnDZs2apbIEW1tbT0/PMWPGpKWl5UDZV69edXZ2dnFxeffdd9O/npyc/EIjs3x9fV/7zarV6lWrVmX1e8hmf//9d9OmTVu3bv3ee++lfz3rb5EZjH8qcuaPBwAAAABYD0KZPOzevXsWGUen0z148GD27NnLli2zyIAZe/bsmV6vF0I8ffrUsiOb8oYYDIb79+9bdl6L02q1LzQypUKFCqZHcg4ODpUqVZozZ45FvwMAAAAAwOvlz1Dm4MGDu3btCgwMNO8zbXo3b97ctWvX7t27ExISLFKbBZUpU8ayA/7555+v7bN48eLKlSvb29u/9tO+jY1NUFCQZSvMmLe392v7qFQqi79v6QUGBtra2pqShjg6OtasWXPjxo0WryEyMtL0zqmpqTdu3Pj888/Pnj1r8UoAAAAAABnIh6HM8+fPu3Tp0rlz57Zt23733XdZGSohIeHNN9/s3Llzp06dXvjIevDgQQcHhwzyCFdXVx8fn+7duy9ZsuTJkydZ+55ebsyYMYYs0+v1K1euVAZ8bZ23bt368MMPr1+/bkrapdfro6OjLfB9muzy5cumfL+DBw/OvhoePXr0wlk5r5KcnHzx4sWhQ4cq64YsyMPDw4ynYmJiLFsGMqbX61u0aGH8iREQECC7Iqtw69atSpUqKe/5N998I7scAAAAWLt8GMpoNBp/f3+l/dNPPxkMBrOH2rx587Nnz4QQpUuXbtasWfpfioiISE1NfdWDer0+Jibm5s2bW7Zs+eCDD8qUKTN+/PisL9vJDiqVqnjx4iZ2/ueff0wfWa1Wu7m5mVVUHubu7q5SqUzvn5iYaPGzWkJDQ03M4xYsWKA8olKpatWqZdkykLHvv//+8OHDSluv14eHh0stxyocOXKkQYMGN27cELznAAAAyB3yYSgjhBg0aJDSuHPnzrFjx8weZ82aNUpj4MCBavX/vFeZynoSExO/++67Fi1axMbGml1M9jGmS/b29hn3TElJURo1a9bUarUZf+bX6XR+fn7ZW3ru06ZNG71e/9p3ZuDAgUp/Ly8vOzs7KaWqVKoTJ04o7VatWrm7u0spwzpdunRp4sSJQogBAwYor2QlPoYp1q9f7+fnl349IO85AAAApMufoUzz5s2Nx4usW7fOvEFCQ0OPHDkihFCpVBlseHF1dX1h9UFiYuLjx4/PnTu3bt26vn37Ojo6Kj2PHz/er1+/XPgxIC4uTmkULFgw457G4osUKaLRaLK3rAxdv37dlHNtMmBnZ1esWLHmzZtv2LAhh4tXq9URERFKu3nz5jk8u9HZs2eNJ9p89NFHssqwQlqttn///lqtdtiwYa1bt5ZdjlWYPHlyv379lOWKxYoVk10OAAAA8B/5M5RRqVTGf3/evHmzefuGfvrpJ6XRvHnzcuXKmT61o6Ojm5tb7dq1+/btu27duqtXrzZt2lT51d27d2/ZssWMYiwoLS0tISEhOjr6/v37N27cuHDhgnFTkouLi9zaTPf06dMsbgd7/vx5dHT0X3/91adPnwsXLliqMFMkJCQY96106NAhJ6c2MhgMo0ePVlK2+vXrd+7cWUoZ1mnSpEn//POPp6cnl17lgNTU1H79+inHx6hUqmnTpo0cOVJ2UQAAAMB/5M9QRggxcOBA5WiPmJiYPXv2ZPZxvV7/888/K+0hQ4ZkpRIvL6/du3eXL19e+dKCH8Nu3LhhxmoRjUbj5ORUrFgxLy+vSpUq1a5d23iwSB76B2RXV1cL7vp57RIhyzLeC6bRaNq2bZuTUxvNmzfv6NGjQgi1Wj1v3jwpNVin48ePf//990KI5cuXOzs7yy4nn3vy5Imfn9/69euFEAUKFNi4ceOXX34puygAAADgv/JtKFOuXDnj+hQzdjAdPHjw3r17QghnZ+d33303i8U4OTmNHTtWaZ8+fdpSdxLFxMRY9vDgPHQub8WKFVNTU005zvalvvjiC+NQXbt29fHxycnid+zYoTQ6dOggZXXSxYsXv/rqK6X98ccfN2zYMOdrsE6JiYkDBw5UDhWStUjKqsyfP18JH93d3Q8dOtS9e3fZFQEAAAD/I9+GMiLdcb+7du3K7Am7xiN+e/XqVaBAgawXY1wQYTAYjKerZlHRokXNONhFrVY7ODgULly4ePHiFSpUqFevnjGLMf0apjzt559/Ni4OKlWq1IoVK3Jy9mfPnm3dulVp9+/fPyenVkRFRb399tvKmc21atWaPn26iQ9u3LjxhVVXarV62bJl2VlsfvPZZ5/dunWrRIkSrE7KGR9//LG3t3eVKlVOnTpVv3592eUAAAAAL8rPoUz37t2VbSmpqamZOsklLi5u+/btSjuLe5eMypQpY7zbyHjIaxb5+Pi89gqkl179k5ycHBsbGxERcfPmzVOnThlPzDGejvxawcHBr90ntW3bNot8mxYUHx/fr1+/gQMHKpFE8eLFg4KCcnjT1vr165OSkoQQ7u7uOX+SS2JiYpcuXcLCwoQQrq6u27dvd3BwMHs0g8Fw9+5dixWX3+3bt2/58uVCiGXLluWh85vyNDc3t/Pnz587d870H24AAABATsrPoUyhQoX8/f2V9i+//GL6g7/99ltycrIQwtfX14L/uFq4cGGlkdsuxlY+ogshypYta8Fhnz9/LoQICgqysbFJH9bI2iyzZ8+eatWqKadLCCGqVKly5MiRypUr53AZxoU5I0aMyOHLsOPi4tq2bXvq1Cnly+Tk5MuXL2dlQJVKZfoZ2Fbu6dOnQ4cOFUL07dv37bffll2OFXFxcbHIakcAAAAgO+TnUEYIMXDgQKVx5MgR5YwYUxj3LllqmYwQwmAwGLMYYzqT3d5++21PT8/q1asrGdNLJScnP3r0SAih0Wg8PT0tNbWNjU3JkiWFENHR0Xq93lLDmufBgwe9e/fu2LGj8c+Av7//qVOnKlSokMOV7Ny5U7nryt7ePiAgICenjoqK8vPzO3bsmPGVpKSkrl27LlmyxMQRevbs+cKqK71eP3z48OypN78JCAh4+PChh4eHcescAAAAANjKLiB7tWjRokyZMmFhYQaDYf369ePHj3/tI9evXz958qQQQqPRWPDIjzNnzhgP5a1Tp46lhs3Y6dOno6KiHjx48OTJk1cFLiEhIcq9yBUrVrSxsTFx5Bo1ahivkVLOFrG1tdVoNAULFnR2dnZycnJ2dra1tRVCuLm5qdVqWblMUlLS999/P2vWLGXHkBCiSJEiP/zwQ79+/aTU8+233yqNoUOHlihRQggRFBTUvn37tLS0bJ337Nmz3bp1Cw8PF0I4OTmtW7fuxx9//OOPP3Q63QcffBAUFPTjjz8WLVo0W2uwZhs3bty4caMQYsmSJa6urrLLAQAAAJBb5POVMiqVasCAAUrbxDuYjMtkOnbs6O7ubqlKZs6cqTR8fHxyLJQxxZkzZ5RGzZo1TX/KxcXF7/+1atWqRYsWTZs2bdCgQfXq1cuUKVO0aFElkRFC+Pn56XS69MsrLHXOccZSUlIWLFhQoUKFyZMnK4mMSqUaPHjw9evXZSUy27ZtO3funBDCzs7OmA+Gh4dndyKzdOnSpk2bKolM8eLFg4OD33777e3btxsXuWzfvr1q1apr165V4jlY1sOHD0eOHCmE6NGjxzvvvCO7HAAAAAC5SD4PZYQQgwYNUqlUQoiQkJALFy5k3Fmn0xlPn7Hg3qUFCxYYT72dOnWqUk8uUaZMmWbNmvn6+mb95u9cIi4ubs6cOeXKlfvkk0/Sn6lcp06dAQMG5PCxvkaJiYmffPKJ0tbr9QkJCUrby8vLGGBZXERERPv27UeOHKkcbFy9evXjx4+/8cYbQggbG5vly5cvW7ZMOW4jMjJy0KBBDRo0OHDgQDYVY7WGDRsWExNTrFixRYsWya4FAAAAQO6S/0OZcuXKNWnSRGm/drFMYGDgw4cPhRDFixdv37591mePjY394IMPjJ/Ghw4d2r1796wPa0Ht27cPDg6+cuVKPvg3/NDQ0NGjR3t6en7++efGOMYYgZ09e7ZFixbly5efMGFCFg+4NcOkSZPu37+vtNPS0kaPHq20W7Zs+fz58xfOasn6YiKdTrdgwYLKlSvv27dPeWXIkCGnTp164SznESNGnDlzpkaNGsqXp0+f9vPzI5qxoGXLlu3du1cIsXjxYlmBIAAAAIBcK/+HMkKIQYMGKY0NGzZkfLjJTz/9pDQGDBhg9vqF+Pj427dvb926dfjw4d7e3saDVAcNGmS8ecd6PHv27PTp03Fxcdk3RWpq6oYNG1q1alWxYsX58+fHx8cLIVQqVYcOHf7666+7d+9OmjSpTJkySuc7d+5MnTq1evXqvr6+kyZNeu3iKYs4duyY8XhX5Qrqffv27dq1K5um279//xtvvPHJJ58ob7uzs/O6detWrVr10jtoqlateu7cuZkzZyr3xwshTp06ZdzEh6wIDQ39/PPPhRD+/v65LY0FAAAAkBtYRSjTvXt3R0dHIUREREQGSwBiY2N37typtE3fu/TkyRPV/3J2di5fvvy77767cuXKZ8+eCSFsbGwmTJiwatUqtTpvv+HGK5wfPnxo3IAjhNDr9U+fPr19+/a5c+d+//33BQsWfPLJJx06dPDy8ipSpEj9+vW/++47ixeTlpa2b9++wYMHe3h49OnT5+DBg8qRKA4ODgMHDrx48eLu3bubNm3q5eU1efLkO3fuHDx4cNiwYcbjbK9evfrtt9/Wrl27VKlSw4cP3759ezZdVf7kyZPevXsrB8cMGzbMmM6MGDHiyZMnlp3ryJEjTZs2bdeu3aVLl5RX/P39r1692rdv3wyesrW1HTt27NWrV4cNG6bRaDQazaRJkyxbmBXS6/UDBw5MTEx0c3Mz/YorAAAAAFYln9++pHBycnrnnXeUvUu//PJL69atX9rtt99+U47eaNSoUaVKlSw1u5eX1+7du6tVq5bFccaPH292tFG6dGnzHqxRo4ZyhbNCueVaCHHz5k0nJyfTx7HgdqGnT5/u379/165de/fujYmJSf9LVapUGT58+MCBA11cXF54SqVStWjRokWLFkuWLAkKCtq0adOOHTuUFObhw4crV65cuXKlWq2uUaPG2LFje/fubalqlU/mysYlHx+f+fPnFyxYcNOmTQcOHHj48OGQIUN+//13S80VHx/fokULnU6nfFmhQoX58+d37NjRxMdLly69cuXKr7766saNGxUrVrRUVVZr5syZygXkP/zwgwWPDAcAAACQn+TthRumM+5g2r59u/F25BcY9y5l5YhfOzu7woULV65cuV27dsorDx480Gg0Zg9odOfOnawPklmhoaHpv6xbt64xlzGFvb193bp1hw8f/tFHH1mknq1bt7q7u/fu3Xv9+vXGRMbDw2PUqFHHjx8PCQn55JNP/p3IpKfRaNq3b79mzZrHjx8HBQV99NFH3t7eyi/p9fq///770aNHFilVMXr06N27dwsh7Ozsfv31V2WL0OrVq5V7kXfu3Llw4UJLzeXk5KTcNVa+fPnVq1dfvXrV9ETGyNvbu02bNpYqyWpdvHhx8uTJQohu3br16tVLdjkAAAAAcimrWCkjhGjZsqWXl9e9e/cSEhJ27NjRp0+fFzpcu3bt1KlTQoiCBQv27NnT9JFdXV2jo6Nf+kvt27fft2+fTqebMGHCpk2bzC5eUb58+SyOYAYfH5/0Xzo4OGzevPmrr746d+5cfHy8SqVSq9VqtdrBwaFo0aKurq5ubm6enp4VK1asWLFipUqVKleubNmrhSpVqmS8QNrT07NTp07vvPNOy5YtbWxsMjuUra1tq1atWrVqtWDBgsuXLwcGBh46dOjKlStdu3a1VLVz5swxZi4//vij8Sp0Ly+v9evXd+jQQa/Xf/rpp+XKlevUqZNFZpw5c2b79u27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AAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACQglAEAAAAAAJCAUAYAAAAAAEACQhkAAAAAAAAJCGUAAAAAAAAkIJQBAAAAAACQgFAGAAAAAABAAkIZAAAAAAAACQhlAAAAAAAAJCCUAQAAAAAAkIBQBgAAAAAAQAJCGQAAAAAAAAkIZQAAAAAAACT4P89szPh4OFfeAAAAAElFTkSuQmCC';PHOTO.name='예시_성적표.png';PHOTO.text='';PHOTO.rows=[];PHOTO.status='가상 성적표 사진입니다. 글자 읽기를 눌러 연습해 보세요.';show('grades');});on('photo-album','onchange',e=>pickGradePhoto(e.target.files[0]));on('photo-camera','onchange',e=>pickGradePhoto(e.target.files[0]));on('photo-rotate','onclick',rotateGradePhoto);on('photo-ocr','onclick',recognizeGradePhoto);on('photo-cancel','onclick',async()=>{PHOTO.run++;PHOTO.busy=false;const w=PHOTO.worker;PHOTO.worker=null;if(w)await w.terminate().catch(()=>{});PHOTO.status='인식을 중지했습니다. 사진은 그대로 있습니다.';if(current==='grades')show('grades');});on('photo-text','oninput',e=>PHOTO.text=e.target.value);for(const [id,key] of [['photo-sem','sem'],['photo-scale','scale'],['photo-kind','kind'],['photo-layout','layout']])on(id,'onchange',e=>{PHOTO[key]=key==='scale'?+e.target.value:e.target.value;PHOTO.rows.forEach(r=>r.checked=false);updatePhotoReview();});on('photo-parse','onclick',()=>{if(PHOTO.rows.length&&!confirm('수정 중인 후보 표를 인식한 글자로 다시 만들까요?'))return;PHOTO.rows=parsePhotoRows(PHOTO.text,PHOTO.layout);updatePhotoReview();photoStatus(PHOTO.rows.length?PHOTO.rows.length+'개 후보를 만들었습니다. 빠진 과목은 행을 추가하고 모든 값을 원본과 대조해 주세요.':'행을 구분하지 못했어요. 열 순서를 바꾸거나 과목·학점·등급 사이를 공백으로 정리해 주세요. 행 직접 추가도 가능합니다.');});on('photo-add','onclick',()=>{PHOTO.rows.push({subject:'',area:'기타',units:'',score:'',achievement:'',grade:'',checked:false,source:''});updatePhotoReview();});}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.photoRow!==undefined){const r=PHOTO.rows[+t.dataset.photoRow];r[t.dataset.key]=t.type==='checkbox'?t.checked:t.value;if(t.dataset.key!=='checked'){r.checked=false;const box=document.querySelector(`[data-photo-row="${t.dataset.photoRow}"][data-key="checked"]`);if(box)box.checked=false;}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.photoRow!==undefined&&t.tagName==='SELECT'){const r=PHOTO.rows[+t.dataset.photoRow];r[t.dataset.key]=t.value;r.checked=false;updatePhotoReview();}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='photo-save')savePhotoGrades();if(t.dataset.photoDel!==undefined){PHOTO.rows.splice(+t.dataset.photoDel,1);updatePhotoReview();}});
+
+load();PHOTO.scale=activeGradeScale();show(location.hash.slice(1)||"today");
+
+/* 런타임 기능: 있으면 켜고, 없으면 복사 방식으로 */
+if(window.claude?.use){
+  claude.use("sample").then(async s=>{if(!s)return;CAP.sample=s;CAP.limits=await s.limits().catch(()=>null);if(["univ","tasks","reading","creative"].includes(current))show(current)}).catch(()=>{});
+  claude.use("downloads").then(d=>{if(!d)return;CAP.downloads=d;if(current==="data")show(current)}).catch(()=>{});
+}
+</script>
+
+</body></html>
