@@ -335,9 +335,10 @@ details.tcard .sub{font-size:.8rem;color:var(--muted)}
 @media(max-width:560px){.home-write{padding:16px}.home-row{grid-template-columns:minmax(0,1fr) auto}.home-row .chip{grid-column:1/-1}}
 
 /* ===== PDF 저장 ===== */
+.save-btns{display:flex;flex-direction:column;gap:8px}
 .pdf-btn{display:flex;align-items:center;justify-content:center;gap:8px}
 .pdf-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:860px){.side{position:relative}.side>.pdf-btn{position:absolute;top:14px;right:16px;padding:6px 10px;font-size:.8rem}.side .idband h1{padding-right:120px}}
+@media(max-width:860px){.side{position:relative}.save-btns{position:absolute;top:12px;right:16px;gap:6px}.save-btns .pdf-btn{padding:6px 10px;font-size:.8rem}.side .idband{min-height:76px}.side .idband{padding-right:140px}}
 #pdf-dialog{border:0;border-radius:14px;padding:24px;width:min(420px,calc(100vw - 32px));background:var(--surface);color:var(--ink)}
 #pdf-dialog::backdrop{background:rgba(10,16,32,.5)}
 #pdf-dialog form{display:flex;flex-direction:column;gap:16px}
@@ -425,7 +426,8 @@ details.tcard .sub{font-size:.8rem;color:var(--muted)}
       <button class="tab" data-tab="summary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 5"/></svg><span class="long">종합 분석</span><span class="short">분석</span></button>
       <button class="tab" data-tab="data"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><span class="long">내 정보 · 백업</span><span class="short">내 정보</span></button>
     </nav>
-    <button class="btn ghost pdf-btn" type="button" data-pdf><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/></svg>PDF로 저장</button>
+    <div class="save-btns"><button class="btn ghost pdf-btn" type="button" data-pdf><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/></svg>PDF로 저장</button>
+    <button class="btn ghost pdf-btn" type="button" id="side-json" title="기록 전체를 백업 파일로 저장합니다"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 20h14"/></svg>JSON으로 저장</button></div>
     <div class="sample-box" id="h-sample">
       <span class="sample-flag">샘플 데이터를 보는 중</span>
       <button class="btn sm" id="start-mine" data-armed="0">내 기록 시작하기</button>
@@ -1327,16 +1329,17 @@ function bind(){
   each("#reset-empty",b=>b.onclick=()=>twoStep(b,"한 번 더 누르면 모두 지워집니다",()=>replaceAll(makeEmpty(),"기록을 모두 지웠어요.")));
 }
 function syncRun(){const U=ui.u;const r=document.getElementById("u-run"),c=document.getElementById("u-copy");const ok=(U.files.length||U.paste.trim())&&U.univ.trim();if(r)r.disabled=!ok||U.busy;if(c)c.disabled=!ok}
+document.getElementById("side-json").addEventListener("click",()=>backup(false));
 async function backup(clear){const t=document.getElementById("backup-toast");
   const name=`${(D.student.name||"내").replace(/[\\/:*?"<>|]/g,"")}_포트폴리오_${TODAY_ISO}.json`;
   const prev=D.meta;D.meta={...prev,lastBackup:TODAY_ISO,sinceBackup:0};delete D.meta.snooze;
   try{await CAP.downloads.save({filename:name,data:JSON.stringify(D,null,1)});
     save();const bl=document.getElementById("backup-last");if(bl)bl.textContent=backupInfo();
-    if(!t){show(current);snack(`${name} 파일을 내려받았어요. 다운로드 폴더에서 확인하세요.`)}
+    document.querySelector(".remind")?.remove();if(!clear)snack(`${D.meta.sample?"샘플 학생의 ":""}${name} 파일을 내려받았어요. 다운로드 폴더에서 확인하세요.`);
     if(clear&&CAP.downloads.confirmed===false){await new Promise(z=>setTimeout(z,600));if(!confirm(`다운로드 폴더에 '${name}' 파일이 있는지 확인하세요.\n\n파일이 있으면 [확인]을 눌러 이 기기의 기록을 지웁니다.\n파일이 없으면 [취소]를 누르세요.`)){show(current);document.getElementById("backup-toast").textContent="지우지 않았어요. 기록은 그대로 있어요.";return}}
     if(clear){hideSnack();try{localStorage.removeItem(KEY);localStorage.removeItem(DRAFT_KEY)}catch(e){}D=makeEmpty();ui.drafts={};show(current);document.getElementById("backup-toast").textContent=`${name} 저장 후 이 기기에서 지웠어요.`}
     else if(t)t.textContent=CAP.downloads.confirmed===false?`${name} 파일을 내려받았어요. 다운로드 폴더에서 확인하세요.`:`${name} 저장했어요.`}
-  catch(e){D.meta=prev;if(t)t.textContent=e?.code==="declined"?"저장을 취소했어요. 기록은 그대로 있어요.":"파일을 저장하지 못했어요. 기록은 그대로 있어요."}}
+  catch(e){D.meta=prev;if(!t)snack("파일을 저장하지 못했어요. 기록은 그대로 있어요.");if(t)t.textContent=e?.code==="declined"?"저장을 취소했어요. 기록은 그대로 있어요.":"파일을 저장하지 못했어요. 기록은 그대로 있어요."}}
 function restore(text){const t=document.getElementById("backup-toast");
   try{const o=JSON.parse(text);if(!o||typeof o!=="object"||(!o.grades&&!o.records&&!o.activities))throw 0;if(!D.meta?.sample&&(D.records.length||D.grades.length)&&!confirm(`지금 기록(성적 ${D.grades.length}과목, 활동 ${D.records.length}건)이 백업 파일의 내용으로 바뀝니다. 불러올까요?`)){if(t)t.textContent="불러오지 않았어요. 기록은 그대로 있어요.";return}
     D=normalize(o);D.meta.sample=false;D.meta.lastBackup=D.meta.lastBackup||TODAY_ISO;D.meta.sinceBackup=-1;commit();document.getElementById("backup-toast").textContent=`불러왔어요 · 성적 ${D.grades.length}과목, 기록 ${D.records.length}건`}
